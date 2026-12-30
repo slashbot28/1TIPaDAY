@@ -1,0 +1,80 @@
+rules_version = '2';
+
+// ===============================================================
+// Assumed Data Model — 1TIPaDAY ("Dagelijkse ICT Ochtendbriefing")
+// ===============================================================
+//
+// This security rules file assumes the following data structure:
+//
+// Collection: editions
+// Document ID: YYYY-MM-DD (e.g., "2026-12-29")
+// Public Read: YES (explicitly required — public daily briefing, NO PII)
+// Client Write: NO (written exclusively server-side via Firebase Admin SDK /
+//               service account in scripts/generate-tips.mjs and
+//               scripts/seed-editions.mjs, which bypass Security Rules)
+// Fields:
+//   - editionNumber: int (required) - Sequential edition number
+//   - date: string (required) - ISO date string (YYYY-MM-DD)
+//   - weekday: string (required) - Localized weekday name
+//   - displayDate: string (required) - Formatted display date
+//   - techNews: map (required) - Daily tech news briefing item
+//   - ictTip: map (required) - Daily ICT tip item
+//   - music: map (required) - Daily music recommendation
+//   - movie: map (required) - Daily movie recommendation
+//   - app: map (required) - Daily app recommendation
+//   - book: map (optional) - Optional book recommendation
+//   - createdAt: string | timestamp (required) - Creation timestamp
+//
+// Security Notes:
+//   - No user accounts, roles, or PII exist in this collection.
+//   - Any future user-facing or private collections MUST remain restricted
+//     by default and enforce authentication, ownership, and strict schema
+//     validation on both create and update.
+//
+// ===============================================================
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ===============================================================
+    // Helper Functions
+    // ===============================================================
+
+    // Check if the request originates from an authenticated user
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    // Validate YYYY-MM-DD document ID format (format check only)
+    function isValidDateId(dateId) {
+      return dateId is string && dateId.matches('^\\d{4}-\\d{2}-\\d{2}$');
+    }
+
+    // ===============================================================
+    // Public Daily Briefing Editions
+    // ===============================================================
+
+    match /editions/{dateId} {
+      // Public read access (covers both `get` and `list` queries, such as
+      // fetching a specific date or querying recent editions with orderBy/limit).
+      // Intentionally unauthenticated because 1TIPaDAY is a public daily
+      // briefing with no PII.
+      allow read: if true;
+
+      // All client writes (`create`, `update`, `delete`) are strictly denied.
+      // Daily editions are published exclusively by trusted server-side scripts
+      // (`scripts/generate-tips.mjs`, `scripts/seed-editions.mjs`) using the
+      // Firebase Admin SDK / service account, which bypasses these rules.
+      allow write: if false;
+    }
+
+    // ===============================================================
+    // Default Deny
+    // ===============================================================
+
+    // Deny all reads and writes to every other collection and subcollection.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

@@ -1,0 +1,431 @@
+[
+  {
+    "editionNumber": 11,
+    "date": "2026-12-29",
+    "weekday": "dinsdag",
+    "displayDate": "dinsdag 29 december 2026",
+    "techNews": {
+      "title": "Twee Gentse startups in nieuwe Europese startupgids",
+      "summary": "Volgens Dutch IT Leaders (29 december 2026) is er een nieuwe Europese startupgids gelanceerd waarin bij de start vijf opvallende techbedrijven worden uitgelicht — waaronder meteen twee van Gentse bodem. Powernaut bouwt software om batterijen, zonnepanelen en elektrische auto’s slim in te zetten voor het stroomnet, terwijl Holmes AI-agents ontwikkelt die applicaties automatisch testen en inzichtelijk maken hoe een fout precies ontstaat. Leuk om te zien hoe dicht bij huis er interessante AI- en energietoepassingen ontstaan.",
+      "sourceName": "Dutch IT Leaders",
+      "sourceUrl": "https://www.dutchitleaders.nl/news/768357/nieuwe-startupgids-brengt-europese-techstartups-in-kaart"
+    },
+    "ictTip": {
+      "title": "Let op transparantie rond AI in de klas (EU AI Act)",
+      "summary": "Sinds augustus 2026 gelden de nieuwe transparantieregels (artikel 50) uit de Europese AI-Act, zoals Digitaal Vlaanderen eerder al toelichtte: gebruikers moeten duidelijk weten wanneer ze met AI-gegenereerde content of een chatbot te maken hebben. Voor scholen is dit een goed moment om dat eenvoudig en concreet in de afspraken met leraren en leerlingen op te nemen — niet als verbod, maar als duidelijke richtlijn over wanneer en hoe je vermeldt dat AI heeft meegeholpen.",
+      "sourceName": "Digitaal Vlaanderen",
+      "sourceUrl": "https://www.vlaanderen.be/digitaal-vlaanderen/onze-diensten-en-platformen/ai-expertisecentrum/nieuws-artificiele-intelligentie"
+    },
+    "music": {
+      "artist": "Booker T. & the M.G.’s",
+      "title": "Green Onions",
+      "reason": "Onverwoestbare, groovende soul-instrumentaal met dat herkenbare Hammondorgel en strakke gitaarwerk. Geen overbodige noten, wel pure energie om de dinsdagochtend mee af te trappen.",
+      "spotifyUrl": "https://open.spotify.com/search/Booker%20T.%20%26%20the%20M.G.%E2%80%99s%20Green%20Onions",
+      "imageUrl": ""
+    },
+    "movie": {
+      "title": "Her",
+      "year": 2013,
+      "reason": "Spike Jonze’s melancholische, warm gefilmde sciencefictionfilm met Joaquin Phoenix en de stem van Scarlett Johansson. Nu AI-assistenten en spraakmodellen steeds natuurlijker klinken, voelt deze film over de grens tussen technologie en menselijke connectie in 2026 verrassend actueel aan.",
+      "trailerUrl": "https://www.youtube.com/results?search_query=Her%202013%20official%20trailer",
+      "imageUrl": ""
+    },
+    "app": {
+      "name": "Audacity",
+      "summary": "De klassieke, gratis en open-source audio-editor voor Linux, Windows en macOS. Ideaal als je snel een podcastfragment, introtrack of eigen voice-over wilt knippen, normaliseren of opschonen zonder zware software of abonnementen.",
+      "infoUrl": "https://www.audacityteam.org/",
+      "imageUrl": ""
+    },
+    "createdAt": "2026-12-29T06:02:00Z"
+  },
+  {
+    "editionNumber": 10,
+    "date": "2026-12-28",
+    "weekday": "maandag",
+    "displayDate": "maandag 28 december 2026",
+    "techNews": {
+      "title": "AI Adviesraad & Digitaal Vlaanderen: efficiëntiewinst begint bij betere processen, niet zomaar extra AI",
+      "summary": "Op het nieuwsoverzicht van Digitaal Vlaanderen (15 december 2026) wordt een duidelijke les getrokken uit recente overheidsprojecten met AI: simpelweg een AI-laag toevoegen aan verouderde of rommelige workflows levert meestal weinig op. Echte efficiëntiewinst ontstaat pas wanneer je eerst de onderliggende processen stroomlijnt, duidelijke afspraken maakt rond datakwaliteit en menselijke controle behoudt — en nuchter bekijkt wanneer een gratis tool (zoals Copilot Chat) volstaat in plaats van dure extra licenties (zoals Microsoft 365 Copilot).",
+      "sourceName": "Digitaal Vlaanderen",
+      "sourceUrl": "https://www.vlaanderen.be/digitaal-vlaanderen/onze-diensten-en-platformen/ai-expertisecentrum/nieuws-artificiele-intelligentie"
+    },
+    "ictTip": {
+      "title": "Breng je school eerst in kaart met het 'Vier in balans'-model",
+      "summary": "Wie aan de slag gaat met een nieuw of vernieuwd ICT-beleidsplan (bijvoorbeeld via Pictos), raadt Kenniscentrum Digisprong aan om een eerlijke nulmeting te doen aan de hand van vier pijlers: visie, deskundigheid, digitaal leermateriaal en ICT-infrastructuur. Zo voorkom je dat een school uitsluitend investeert in hardware, terwijl de echte winst vaak zit in de afstemming met de competenties van het team en het lesmateriaal dat al beschikbaar is.",
+      "sourceName": "Kenniscentrum Digisprong",
+      "sourceUrl": "https://www.vlaanderen.be/kenniscentrum-digisprong/themas/ict-beleid-van-je-school/lanceer-jouw-ict-beleid-met-pictos"
+    },
+    "music": {
+      "artist": "Massive Attack",
+      "title": "Angel",
+      "reason": "Een trage, broeierige triphop-klassieker van het album Mezzanine met die onmiskenbare, dreigende baslijn en opbouwende gitaren. Ideaal om op een donkere maandagochtend rustig maar scherp wakker te worden.",
+      "spotifyUrl": "https://open.spotify.com/search/Massive%20Attack%20Angel",
+      "imageUrl": ""
+    },
+    "movie": {
+      "title": "Ex Machina",
+      "year": 2014,
+      "reason": "Een compacte, strak geregisseerde sciencefictionthriller van Alex Garland over een programmeur die een week doorbrengt in een afgelegen huis om een geavanceerde AI te testen. Geen overbodige actie, maar wel een ijzersterke sfeer en een thema dat anno 2026 alleen maar herkenbaarder is geworden.",
+      "trailerUrl": "https://www.youtube.com/results?search_query=Ex%20Machina%202014%20official%20trailer",
+      "imageUrl": ""
+    },
+    "app": {
+      "name": "Stremio",
+      "summary": "Een lichte, overzichtelijke mediacenter-app (beschikbaar voor Linux, Windows en Android) waarmee je al je favoriete films, series en docu’s vanuit verschillende bronnen op één strakke plek bijhoudt en direct kunt opzoeken waar iets te bekijken is.",
+      "infoUrl": "https://www.stremio.com/",
+      "imageUrl": ""
+    },
+    "createdAt": "2026-12-28T05:43:00Z"
+  },
+  {
+    "editionNumber": 9,
+    "date": "2026-12-27",
+    "weekday": "zondag",
+    "displayDate": "zondag 27 december 2026",
+    "techNews": {
+      "title": "Belgische hardware blijkt een stille sterkte in het recordjaar 2026",
+      "summary": "Uit het nieuwe State of Belgian Tech Report 2026 van Syndicate One (verschenen op 17 december) blijkt dat, los van de twee grote uitschieters Aikido Security en Keyrock, hardware in België 54% van al het risicokapitaal aantrok — voor het tweede jaar op rij de meerderheid. De mediane kapitaalronde voor Belgische hardwarebedrijven was zelfs drie keer zo groot als die voor softwarebedrijven. Een opvallend detail in een tijd waarin de meeste aandacht uitgaat naar puur softwarematige AI-toepassingen.",
+      "sourceName": "Syndicate One",
+      "sourceUrl": "https://www.syndicate.one/media/the-state-of-belgian-tech-report-2026"
+    },
+    "ictTip": {
+      "title": "Werk met 'ankerpunten' per vestiging of afdeling",
+      "summary": "Volgens de praktische leidraad van Kenniscentrum Digisprong hoeft een ICT-team niet uitsluitend uit techneuten te bestaan. Door op elke vestiging een ankerpunt aan te duiden (een leraar, directielid of administratief medewerker die handig is met ICT), creëer je een laagdrempelig eerste aanspreekpunt op de werkvloer. Dat zorgt voor een duidelijke brug tussen de dagelijkse klaspraktijk en het bredere ICT-beleid van de schoolgroep, en maakt meteen zichtbaar welke taken (zoals het onderhoud van een beamer of het bijhouden van inventaris) eenvoudig lokaal opgevangen kunnen worden.",
+      "sourceName": "Kenniscentrum Digisprong",
+      "sourceUrl": "https://www.vlaanderen.be/kenniscentrum-digisprong/themas/ict-coordinatie/digitale-transformatie-in-het-vlaamse-onderwijssysteem-hervorming-van-ict-teams-op-school/aan-de-slag-met-het-takenoverzicht-ict-coordinatie"
+    },
+    "music": {
+      "artist": "Lou Reed",
+      "title": "Walk on the Wild Side",
+      "reason": "Tijdloos, droogkomisch en gedragen door een van de meest iconische baslijnen ooit (ingespeeld door Herbie Flowers). Perfect voor een trage, relaxte zondagochtend met een goede kop koffie.",
+      "spotifyUrl": "https://open.spotify.com/search/Lou%20Reed%20Walk%20on%20the%20Wild%20Side",
+      "imageUrl": ""
+    },
+    "movie": {
+      "title": "Memento",
+      "year": 2000,
+      "reason": "De doorbraakfilm van Christopher Nolan met Guy Pearce, waarin het verhaal achterstevoren wordt verteld door de ogen van iemand die geen nieuwe herinneringen kan aanmaken. Een briljante puzzelfilm die na meer dan vijfentwintig jaar nog altijd even scherp in elkaar zit.",
+      "trailerUrl": "https://www.youtube.com/results?search_query=Memento%202000%20official%20trailer",
+      "imageUrl": ""
+    },
+    "app": {
+      "name": "HiBy Music",
+      "summary": "Een gratis, krachtige offline muziekspeler voor Android (ook hoog aangeschreven in 2026-overzichten) die hi-res audioformaten zoals FLAC en DSD probleemloos afspeelt. Ideaal als je een eigen lokale muziekcollectie meeneemt op je smartphone of tablet voor onderweg, zonder afhankelijk te zijn van streaming of mobiele data.",
+      "infoUrl": "https://www.hiby.com/en/hibymusic/",
+      "imageUrl": ""
+    },
+    "createdAt": "2026-12-27T06:01:00Z"
+  },
+  {
+    "editionNumber": 8,
+    "date": "2026-12-26",
+    "weekday": "zaterdag",
+    "displayDate": "zaterdag 26 december 2026",
+    "techNews": {
+      "title": "LG onthult gamingmonitor met ingebouwde AI-assistent en nieuwe OLED-plannen",
+      "summary": "Volgens TechRadar (16–17 december 2026) zet LG volop in op de volgende generatie schermen, met enerzijds een gamingmonitor waarin een eigen AI-assistent rechtstreeks in de hardware is ingebouwd en anderzijds de aankondiging van een nieuwe \"OLED-killer\" voor volgend jaar. Interessant om te zien hoe AI steeds vaker uit de cloud naar specifieke randapparatuur verschuift.",
+      "sourceName": "TechRadar",
+      "sourceUrl": "https://global.techradar.com/nl-nl/news/archive/2026/12"
+    },
+    "ictTip": {
+      "title": "Breng eerst de kern- en ondersteunende taken in kaart met het Vlaamse takenoverzicht",
+      "summary": "Volgens het Europese project Naar teamgerichte ICT-coördinatie op school van Kenniscentrum Digisprong gaat de meeste tijd in scholen naar technische en pedagogisch-didactische ondersteuning, terwijl administratie, beleid en visie vaak als eerste ondersneeuwen. Gebruik hun takenoverzicht om al je huidige klussen in die vier clusters onder te brengen: dat maakt direct zichtbaar welke taken echt bij de ICT-coördinator horen en welke prima kunnen worden gedeeld of doorgeschoven.",
+      "sourceName": "Kenniscentrum Digisprong",
+      "sourceUrl": "https://www.vlaanderen.be/kenniscentrum-digisprong/themas/ict-coordinatie/digitale-transformatie-in-het-vlaamse-onderwijssysteem-hervorming-van-ict-teams-op-school/project-teamgerichte-ict-coordinatie-op-school"
+    },
+    "music": {
+      "artist": "Dua Lipa & Grand Theft Auto VI",
+      "title": "Go Easy",
+      "reason": "Verschenen deze maand op het soundtrackalbum GTAVI: The Album: een strakke, broeierige pop-en-synthwave track met een dikke knipoog naar neonavonden in Vice City. Lekker om op te zetten tijdens een rustige tweede kerstdag of een potje gamen.",
+      "spotifyUrl": "https://open.spotify.com/search/Dua%20Lipa%20%26%20Grand%20Theft%20Auto%20VI%20Go%20Easy",
+      "imageUrl": ""
+    },
+    "movie": {
+      "title": "Fjord",
+      "year": 2026,
+      "reason": "Sinds deze maand (3 december) in de bioscoop: het nieuwe drama van Gouden Palm-winnaar Cristian Mungiu, met onder anderen Renate Reinsve en Sebastian Stan. Een diepreligieus gezin verhuist naar een afgelegen Noorse gemeenschap, maar wanneer hun zoon met blauwe plekken op school verschijnt, slaat de sfeer in het dorp compleet om. Sterk, gelaagd arthouse-werk voor wie eens iets anders wil dan de grote blockbusters.",
+      "trailerUrl": "https://www.youtube.com/results?search_query=Fjord%202026%20official%20trailer",
+      "imageUrl": ""
+    },
+    "app": {
+      "name": "Organic Maps",
+      "summary": "Een gratis, open-source en volledig reclamevrije navigatie- en wandelapp op basis van OpenStreetMap, die 100% offline werkt. Je downloadt vooraf de kaarten van de regio’s waar je heen gaat (ideaal voor wandelingen in de Ardennen of een winter- en voorjaarsreis met de camper), zonder dat de app je locatie bijhoudt of je batterij leegtrekt met achtergronddata.",
+      "infoUrl": "https://organicmaps.app/",
+      "imageUrl": ""
+    },
+    "createdAt": "2026-12-26T05:54:00Z"
+  },
+  {
+    "editionNumber": 7,
+    "date": "2026-12-25",
+    "weekday": "vrijdag",
+    "displayDate": "vrijdag 25 december 2026",
+    "techNews": {
+      "title": "Belgische techsector verliest jobs, maar AI levert 3 miljard euro extra omzet op",
+      "summary": "Uit de recente conjunctuurmonitor van Agoria (verschenen deze week bij onder meer ITdaily en Business AM) blijkt dat de Belgische technologiesector in een jaar tijd bijna 4.000 jobs verloor en dat investeringen onder druk staan door loonkosten en onzekerheid. Tegelijkertijd zorgt AI voor een duidelijk lichtpunt: het aandeel bedrijven dat AI toepast steeg van 27% naar 37%, wat in 2026 naar schatting 3 miljard euro extra omzet opleverde met voorlopig nauwelijks netto banenverlies.",
+      "sourceName": "ITdaily",
+      "sourceUrl": "https://itdaily.be/blogs/business/agoria-technologiesector-jobs-investeringen/"
+    },
+    "ictTip": {
+      "title": "Verdeel je ICT-taken op drie niveaus",
+      "summary": "Om te voorkomen dat alle taken op één bureau terechtkomen, raadt Kenniscentrum Digisprong aan om het takenoverzicht in drie duidelijke niveaus op te splitsen:\n\n• Centraal niveau (scholengemeenschap/-groep): zaken zoals netwerkbeheer, licenties of gezamenlijke aankopen.\n• Kerntaken (ICT-coördinator): de technische en pedagogisch-didactische ondersteuning.\n• Gedeelde taken door anderen: kleine, afgebakende klussen zoals toestellen uitdelen, inventaris bijwerken of eerstelijnsvragen in een specifieke afdeling opvangen.\n\nZo wordt het beleid niet alleen behapbaar, maar blijft de kennis ook breder gedragen binnen de school.",
+      "sourceName": "Kenniscentrum Digisprong",
+      "sourceUrl": "https://www.vlaanderen.be/kenniscentrum-digisprong/themas/ict-coordinatie"
+    },
+    "music": {
+      "artist": "Dire Straits",
+      "title": "Telegraph Road",
+      "reason": "Een meesterwerk van ruim veertien minuten om rustig op kerstochtend van te genieten. De manier waarop Mark Knopfler het nummer opbouwt van een intieme piano-intro naar een indrukwekkende gitaarsolo blijft kippenvel bezorgen.",
+      "spotifyUrl": "https://open.spotify.com/search/Dire%20Straits%20Telegraph%20Road",
+      "imageUrl": ""
+    },
+    "movie": {
+      "title": "Eternal Sunshine of the Spotless Mind",
+      "year": 2004,
+      "reason": "Geen typische kerstfilm, maar wel een originele, ontroerende klassieker van Michel Gondry en Charlie Kaufman met Jim Carrey en Kate Winslet. De mix van subtiele sci-fi, droge humor en pure nostalgie past verrassend goed bij een winterse feestdag.",
+      "trailerUrl": "https://www.youtube.com/results?search_query=Eternal%20Sunshine%20of%20the%20Spotless%20Mind%202004%20official%20trailer",
+      "imageUrl": ""
+    },
+    "app": {
+      "name": "Bitwarden",
+      "summary": "Een gratis, open-source wachtwoordbeheerder die naadloos werkt op Linux, Windows, Android en in al je browsers — met de mogelijkheid om je kluis zelfs volledig zelf te hosten als je wilt. Ideaal om al je logins (zowel voor schoolprojecten als privé) veilig en zonder lock-in te beheren.",
+      "infoUrl": "https://bitwarden.com/",
+      "imageUrl": ""
+    },
+    "createdAt": "2026-12-25T05:36:00Z"
+  },
+  {
+    "editionNumber": 6,
+    "date": "2026-12-24",
+    "weekday": "donderdag",
+    "displayDate": "donderdag 24 december 2026",
+    "techNews": {
+      "title": "Groeiende energiebehoefte van AI jaagt uitstoot van techreuzen omhoog",
+      "summary": "In een nieuw artikel van vandaag op Business AM (24 december 2026) wordt aandacht besteed aan de keerzijde van de AI-boom: de sterk stijgende energiebehoefte van datacenters zorgt ervoor dat de uitstoot van grote technologiebedrijven weer oploopt. Dat maakt lokale, efficiënte en bewuste keuzes rond AI-toepassingen en hardware steeds relevanter.",
+      "sourceName": "Business AM",
+      "sourceUrl": "https://businessam.be/groeiende-energiebehoefte-van-ai-jaagt-uitstoot-van-grote-technologiebedrijven-omhoog/"
+    },
+    "ictTip": {
+      "title": "Gebruik het Visiecanvas van Pictos als kapstok vóór je actieplan",
+      "summary": "Wie aan de slag gaat met een ICT-beleidsplan op school, doet er volgens de check van Kenniscentrum Digisprong goed aan om niet bij de toestellen te beginnen, maar bij de schoolvisie. Met het Visiecanvas in het basissjabloon van Pictos breng je samen met het team gestructureerd in kaart wat goed onderwijs betekent en welke rol digitalisering daarin speelt. Koppel je acties daarna SMART aan die visie en leg expliciet vast wie welke rollen en verantwoordelijkheden opneemt, zodat het plan niet op de schouders van één persoon terechtkomt.",
+      "sourceName": "Kenniscentrum Digisprong",
+      "sourceUrl": "https://www.vlaanderen.be/kenniscentrum-digisprong/themas/ict-beleid-van-je-school/hoe-ver-sta-jij-met-je-ict-beleidsplan-doe-de-check"
+    },
+    "music": {
+      "artist": "Pink Floyd",
+      "title": "Echoes",
+      "reason": "Een tijdloze klassieker van ruim 23 minuten voor een rustige kerstavondochtend. Van de iconische \"ping\" in de intro tot het meeslepende gitaarwerk van David Gilmour en de subtiele opbouw: ideaal om eens ongestoord met een koptelefoon of goede speakers te beluisteren.",
+      "spotifyUrl": "https://open.spotify.com/search/Pink%20Floyd%20Echoes",
+      "imageUrl": ""
+    },
+    "movie": {
+      "title": "Arrival",
+      "year": 2016,
+      "reason": "Een intelligente, sfeervolle sciencefictionfilm van Denis Villeneuve met Amy Adams in de hoofdrol. In plaats van actie draait alles om taal, communicatie en tijd, gedragen door een indrukwekkende soundtrack en een emotionele finale die lang blijft hangen.",
+      "trailerUrl": "https://www.youtube.com/results?search_query=Arrival%202016%20official%20trailer",
+      "imageUrl": ""
+    },
+    "app": {
+      "name": "Syncthing",
+      "summary": "Een gratis, open-source tool om mappen en bestanden rechtstreeks tussen al je eigen toestellen (Linux, Windows, Android) te synchroniseren via je lokale netwerk of internet — zonder cloudprovider, abonnement of opslaglimiet. Ideaal om bijvoorbeeld documentatie, foto’s of projectmappen altijd synchroon te houden tussen je thuis-pc en je laptop voor onderweg.",
+      "infoUrl": "https://syncthing.net/",
+      "imageUrl": ""
+    },
+    "createdAt": "2026-12-24T06:08:00Z"
+  },
+  {
+    "editionNumber": 5,
+    "date": "2026-12-23",
+    "weekday": "woensdag",
+    "displayDate": "woensdag 23 december 2026",
+    "techNews": {
+      "title": "Belgische technologiesector verliest bijna 4.000 jobs, maar ziet kansen in AI",
+      "summary": "Volgens de jaarlijkse conjunctuurmonitor van technologiefederatie Agoria (verschenen op 22 december 2026 bij onder meer VRT Nieuws / Business AM) hield de Belgische technologiesector in 2026 stand met een activiteitsgroei van 2,5% in de eerste negen maanden, maar verdwenen er op een jaar tijd toch bijna 4.000 jobs en bleven investeringen achter. Toch ziet de sector nieuwe groeikansen in artificiële intelligentie en automatisering om die productiviteit de komende jaren weer op te krikken.",
+      "sourceName": "VRT Nieuws / Business AM",
+      "sourceUrl": "https://businessam.be/belgische-technologiesector-verliest-bijna-4-000-jobs-op-een-jaar-tijd/"
+    },
+    "ictTip": {
+      "title": "Gebruik de 8 stappen van Kenniscentrum Digisprong voor een gedragen ICT-team",
+      "summary": "Wie een ICT-beleidsplan wil opstarten of overdragen, kan houvast vinden bij het stappenplan van Kenniscentrum Digisprong. Het deelt de overgang naar teamgerichte ICT-coördinatie op in drie overzichtelijke fasen:\n\n• Enthousiasme en een plan (stappen 1–3): zorg eerst voor ruimte voor verandering, een pedagogische visie en een concreet beleidsplan (bijvoorbeeld via Pictos).\n• Mensen en middelen (stappen 4–6): bepaal wie welke taken opneemt, wat je eventueel uitbesteedt en welke uren/middelen beschikbaar zijn.\n• Uitvoering en evaluatie (stappen 7–8): ga van start, maak duidelijke afspraken en stuur regelmatig bij op basis van feedback uit het schoolteam.",
+      "sourceName": "Kenniscentrum Digisprong",
+      "sourceUrl": "https://www.vlaanderen.be/kenniscentrum-digisprong/themas/ict-coordinatie/digitale-transformatie-in-het-vlaamse-onderwijssysteem-hervorming-van-ict-teams-op-school/zet-de-stap-naar-een-ict-team-op-school"
+    },
+    "music": {
+      "artist": "The Cure",
+      "title": "Alone",
+      "reason": "Sfeervol, meeslepend en vol gelaagde gitaren: een van de sterkste comebacktracks van Robert Smith en co. Het nummer bouwt rustig op naar een bijna hypnotiserend einde — ideaal voor een donkere, rustige woensdagochtend in december.",
+      "spotifyUrl": "https://open.spotify.com/search/The%20Cure%20Alone",
+      "imageUrl": ""
+    },
+    "movie": {
+      "title": "Blade Runner 2049",
+      "year": 2017,
+      "reason": "Als je zin hebt in adembenemende cinematografie en een trage, filosofische sciencefictionfilm: Denis Villeneuve’s vervolg met Ryan Gosling en Harrison Ford is visueel en qua geluid (de soundtrack van Hans Zimmer en Benjamin Wallfisch) een absolute referentie.",
+      "trailerUrl": "https://www.youtube.com/results?search_query=Blade%20Runner%202049%202017%20official%20trailer",
+      "imageUrl": ""
+    },
+    "app": {
+      "name": "Calendia",
+      "summary": "Een handige gratis release-tracker (voor Android en iOS) die films, series, muziek, games én boeken op één gezamenlijke tijdlijn zet. Je kunt je Spotify-bibliotheek importeren om automatisch meldingen te krijgen wanneer favoriete artiesten nieuw werk uitbrengen, en je kunt zelfs specifieke regisseurs of acteurs volgen.",
+      "infoUrl": "https://calendia.app/",
+      "imageUrl": ""
+    },
+    "createdAt": "2026-12-23T06:01:00Z"
+  },
+  {
+    "editionNumber": 4,
+    "date": "2026-12-22",
+    "weekday": "dinsdag",
+    "displayDate": "dinsdag 22 december 2026",
+    "techNews": {
+      "title": "Waarschuwing voor quantumcomputers en recente PHP-updates bij Digitaal Vlaanderen",
+      "summary": "Op het nieuwsoverzicht van Digitaal Vlaanderen (16 december 2026) staan twee actuele beveiligingspunten centraal. Enerzijds adviseert het Vlaams Centrum voor Digitale Veiligheid (VCDV) organisaties om de nieuwe beveiligingsupdates voor PHP (uitgebracht op 17 december) zo snel mogelijk te installeren. Anderzijds klinkt het advies om nu al na te denken over post-quantumversleuteling: quantumcomputers zijn misschien nog toekomstmuziek, maar data die vandaag wordt onderschept en opgeslagen, kan later mogelijk worden gekraakt.",
+      "sourceName": "Digitaal Vlaanderen",
+      "sourceUrl": "https://www.vlaanderen.be/digitaal-vlaanderen/nieuws-0"
+    },
+    "ictTip": {
+      "title": "Verdeel de ICT-coördinatie over een team in plaats van één persoon",
+      "summary": "Sinds 1 september 2026 moet elke Vlaamse school gestart zijn met een ICT-beleidsplan met duidelijke rollen en verantwoordelijkheden. Volgens een recent artikel van Schoolit (17 december 2026) draait dat vooral om het loslaten van de klassieke rol van de ene ICT-coördinator die alles tegelijk moet dragen. Door taken (technisch beheer, pedagogische ondersteuning, veiligheid en visie) concreet te verdelen binnen een breed ICT-team, blijft het beheer niet alleen haalbaar, maar wordt het digitale beleid ook veel minder kwetsbaar bij een wissel of afwezigheid.",
+      "sourceName": "Schoolit",
+      "sourceUrl": "https://schoolit.be/nieuws/ict-coordinatie-verdelen-team/"
+    },
+    "music": {
+      "artist": "Idles",
+      "title": "Dancer (feat. LCD Soundsystem)",
+      "reason": "Een heerlijk hoekige, dansbare post-punktrack met droge humor, strakke baslijnen en een refrein dat meteen blijft hangen. Lekker energiek om de dinsdagochtend mee te starten.",
+      "spotifyUrl": "https://open.spotify.com/search/Idles%20Dancer%20(feat.%20LCD%20Soundsystem)",
+      "imageUrl": ""
+    },
+    "movie": {
+      "title": "Gattaca",
+      "year": 1997,
+      "reason": "Een tijdloze, stijlvolle sciencefictionthriller met Ethan Hawke, Uma Thurman en Jude Law in een wereld waarin DNA je toekomst bepaalt. Geen overdaad aan explosies, maar wel een ijzersterk scenario, prachtig camerawerk en een thema dat met de opkomst van AI en biotech alleen maar relevanter wordt.",
+      "trailerUrl": "https://www.youtube.com/results?search_query=Gattaca%201997%20official%20trailer",
+      "imageUrl": ""
+    },
+    "app": {
+      "name": "LocalSend",
+      "summary": "Een gratis, open-source app waarmee je razendsnel bestanden, foto’s of tekstfragmenten via je eigen lokale wifi-netwerk deelt tussen Linux, Windows, Android, iOS en macOS — zonder account, zonder cloud en zonder gedoe met kabeltjes of USB-sticks. Ideaal om snel iets van je laptop naar je tablet of smartphone te sturen, ook onderweg.",
+      "infoUrl": "https://localsend.org/",
+      "imageUrl": ""
+    },
+    "createdAt": "2026-12-22T05:34:00Z"
+  },
+  {
+    "editionNumber": 3,
+    "date": "2026-12-21",
+    "weekday": "maandag",
+    "displayDate": "maandag 21 december 2026",
+    "techNews": {
+      "title": "Bijna een derde van de EU-bedrijven gebruikt AI, België in de kopgroep",
+      "summary": "Volgens recent nieuws van Business AM (16 december 2026) maakt inmiddels bijna een derde van de Europese bedrijven actief gebruik van artificiële intelligentie. België en Nederland behoren daarbij tot de Europese koplopers. Tegelijkertijd toont het FDC Tech Update-overzicht (18 december 2026) hoe die verschuiving zich ook praktisch doorzet naar creatieve en kleine teams, bijvoorbeeld met AI-tools waarmee je zelf lichte applicaties bouwt en gratis alternatieven voor dure softwarepakketten zoals Adobe.",
+      "sourceName": "Business AM",
+      "sourceUrl": "https://businessam.be/bijna-een-derde-van-de-eu-bedrijven-gebruikt-ai-belgie-en-nederland-behoren-tot-koplopers/"
+    },
+    "ictTip": {
+      "title": "Bereid je voor op de nieuwe Digiplan-monitor",
+      "summary": "Met de start van het Evaluatie- en monitoringsonderzoek Digiplan 2026-2029 wordt in het voorjaar van 2027 voor het eerst een brede steekproef van Vlaamse scholen bevraagd over ICT-infrastructuur, digitale inclusie, cyberveiligheid en AI. Een goed moment om bij een jaarovergang of overdracht één overzichtelijk document bij te houden met je huidige stand van zaken (van het opgestarte ICT-beleidsplan tot concrete acties rond mediawijsheid en veiligheid). Zo hoef je bij een bevraging of audit niet alles op het laatste moment bij elkaar te zoeken.",
+      "sourceName": "Vlaanderen.be",
+      "sourceUrl": "https://www.vlaanderen.be/onderwijsprofessionals/regelgeving-data-en-onderzoek/data-en-onderzoek/kennisplatform-onderwijs/evaluatie-en-monitoringsonderzoek-digiplan-2026-2029"
+    },
+    "music": {
+      "artist": "King Gizzard & the Lizard Wizard",
+      "title": "Entropy",
+      "reason": "Begin deze maand verschenen op Bandcamp: het nieuwste album van de onvermoeibare Australische rockkameleons. Eigenzinnig, gelaagd en met precies genoeg groove en experiment om de maandagochtend wakker te schudden.",
+      "spotifyUrl": "https://open.spotify.com/search/King%20Gizzard%20%26%20the%20Lizard%20Wizard%20Entropy",
+      "imageUrl": ""
+    },
+    "movie": {
+      "title": "Donnie Darko",
+      "year": 2001,
+      "reason": "Soms werkt een klassieker net het best op een donkere decemberavond. Richard Kelly’s cultfilm vol tijdreizen, tienerangst en een onvergetelijke jaren 80-soundtrack (met onder meer Tears for Fears en Echo & the Bunnymen) blijft ruim twintig jaar later nog altijd overeind door zijn unieke, licht onheilspellende sfeer.",
+      "trailerUrl": "https://www.youtube.com/results?search_query=Donnie%20Darko%202001%20official%20trailer",
+      "imageUrl": ""
+    },
+    "app": {
+      "name": "Obsidian",
+      "summary": "Een snelle, lokale notitie-app die al je aantekeningen opslaat als simpele Markdown-bestanden (.md) op je eigen toestel — zonder lock-in of verplichte cloud. Ideaal om documentatie, hobbyprojecten, reisplanningen en losse ideeën met onderlinge links overzichtelijk aan elkaar te knopen, zowel op Linux als Windows en mobiel.",
+      "infoUrl": "https://obsidian.md/",
+      "imageUrl": ""
+    },
+    "createdAt": "2026-12-21T05:42:00Z"
+  },
+  {
+    "editionNumber": 2,
+    "date": "2026-12-20",
+    "weekday": "zondag",
+    "displayDate": "zondag 20 december 2026",
+    "techNews": {
+      "title": "Twee derde van de Belgische techinvesteringen gaat naar AI",
+      "summary": "Uit de recente jaarcijfers (17 december 2026) van ITdaily blijkt dat Belgische AI-bedrijven in 2026 samen 758 miljoen euro ophaalden — twee derde van de recordhoogte van 1,13 miljard euro aan totale techinvesteringen. Opvallend detail: 86% van die AI-financiering ging naar Vlaanderen, en Vertical Compute uit Louvain-la-Neuve haalde als enige Belgische AI-infrastructuurbedrijf (voor chips) 37 miljoen euro op. Er werd daarentegen geen geld opgehaald om eigen grote taalmodellen te trainen; de focus ligt in België vooral op gerichte AI-toepassingen.",
+      "sourceName": "ITdaily",
+      "sourceUrl": "https://itdaily.be/nieuws/business/belgische-techinvesteringen-twee-derde-ai/"
+    },
+    "ictTip": {
+      "title": "Laat leraren eerst experimenteren voor je definitief aankoopt",
+      "summary": "Uit een praktijkervaring op Klasse komt een gouden regel naar voren: koop nieuwe toestellen nooit overhaast aan. Werk met een doorschuifsysteem waarbij elk teamlid een toestel of tool enkele weken in de klas kan testen en ervaringen vergelijken. Koppel aan elke nieuwe app die je tijdens een personeelsvergadering voorstelt meteen een kleine concrete lesopdracht, zodat de tool niet in een lade blijft liggen maar direct gedragen wordt door het team.",
+      "sourceName": "Klasse",
+      "sourceUrl": "https://www.klasse.be/545059/ict-beleid-basisschool-digisprong/"
+    },
+    "music": {
+      "artist": "Nine Inch Nails & Boyz Noize",
+      "title": "Nine Inch Noize",
+      "reason": "Verschenen begin deze maand (4 december): een stevige, industriële samenwerking waarin de duistere rock van Trent Reznor samensmelt met de rauwe, stuwende electro van Boyz Noize. Ideaal als soundtrack voor een zondagse klus- of codeersessie.",
+      "spotifyUrl": "https://open.spotify.com/search/Nine%20Inch%20Nails%20%26%20Boyz%20Noize%20Nine%20Inch%20Noize",
+      "imageUrl": ""
+    },
+    "movie": {
+      "title": "Dune: Part Three",
+      "year": 2026,
+      "reason": "Sinds deze week (16 december) in de bioscoop: het langverwachte derde deel van Denis Villeneuve met opnieuw Timothée Chalamet en Zendaya. Als je houdt van grootschalige, visueel indrukwekkende sciencefiction op het grote scherm, is dit de bioscoopafspraak van het moment.",
+      "trailerUrl": "https://www.youtube.com/results?search_query=Dune%3A%20Part%20Three%202026%20official%20trailer",
+      "imageUrl": ""
+    },
+    "app": {
+      "name": "Tiimo",
+      "summary": "Een strakke productiviteits- en planningsapp die overweldigende to-dolijstjes opdeelt in behapbare, visuele stappen met focustimers. Dankzij de recente AI-functies kun je gewoon kort inspreken of typen wat je moet doen, waarna de app het automatisch omzet in een overzichtelijk schema. Handig om het hoofd leeg te maken richting de feestdagen of een nieuwe reisplanning.",
+      "infoUrl": "https://www.tiimoapp.com/",
+      "imageUrl": ""
+    },
+    "createdAt": "2026-12-20T06:05:00Z"
+  },
+  {
+    "editionNumber": 1,
+    "date": "2026-12-19",
+    "weekday": "zaterdag",
+    "displayDate": "zaterdag 19 december 2026",
+    "techNews": {
+      "title": "Belgische techsector haalt in 2026 ruim 1,13 miljard euro op",
+      "summary": "Volgens Trends (17 december 2026) beleefden Belgische techbedrijven een sterk jaar met 149 kapitaalrondes. Opvallend is de groei van Aikido Security, het cybersecuritybedrijf van Gentse/Belgische bodem dat een topjaar neerzette. Mooi om te zien hoe de lokale tech- en security-scene zich blijft ontwikkelen.",
+      "sourceName": "Trends",
+      "sourceUrl": "https://trends.knack.be/ondernemen/nieuwe-unicorns-en-de-eerste-decacorn-de-tien-grootste-kapitaalrondes-van-2026/"
+    },
+    "ictTip": {
+      "title": "Breng het takenoverzicht in kaart en werk cyclisch",
+      "summary": "Bij het opzetten of optimaliseren van een ICT-team op school helpt het om eerst een concreet takenoverzicht op te stellen (bijvoorbeeld via de handvatten van Vlaanderen.be - Kenniscentrum Digisprong). Door exact op te lijsten wie welke expertise bezit en welke uren daarvoor nodig zijn, maak je de werklast inzichtelijk. Koppel dat aan de PDCA-cirkel (Plan, Do, Check, Act) en gebruik tools zoals Digisnap om gericht te peilen naar de noden van het lerarenteam voordat je nieuwe opleidingen of tools uitrolt.",
+      "sourceName": "Kenniscentrum Digisprong",
+      "sourceUrl": "https://www.vlaanderen.be/kenniscentrum-digisprong/themas/ict-coordinatie/digitale-transformatie-in-het-vlaamse-onderwijssysteem-hervorming-van-ict-teams-op-school/zet-de-stap-naar-een-ict-team-op-school"
+    },
+    "music": {
+      "artist": "Fontaines D.C.",
+      "title": "Starburster",
+      "reason": "Strakke, eigenzinnige post-punk uit Dublin met een energieke bassline en rauwe zang. Ideaal om de zaterdagochtend met wat pit te beginnen.",
+      "spotifyUrl": "https://open.spotify.com/search/Fontaines%20D.C.%20Starburster",
+      "imageUrl": ""
+    },
+    "movie": {
+      "title": "Nosferatu",
+      "year": 2024,
+      "reason": "Meesterlijk gefilmde gotische horror van Robert Eggers met een indrukwekkende sfeer en visuele stijl. Een aanrader als je van donkere, cinematografisch sterke cinema houdt.",
+      "trailerUrl": "https://www.youtube.com/results?search_query=Nosferatu%202024%20official%20trailer",
+      "imageUrl": ""
+    },
+    "app": {
+      "name": "MyCultBox",
+      "summary": "Een handige web- en mobiele app (in het Nederlands en Engels) om vier categorieën op één plek bij te houden: boeken, films, muziek en concerten. Perfect om je geziene films, favoriete optredens en leeslijst overzichtelijk te loggen zonder vijf verschillende apps nodig te hebben.",
+      "infoUrl": "https://mycultbox.com/",
+      "imageUrl": ""
+    },
+    "createdAt": "2026-12-19T05:39:00Z"
+  }
+]

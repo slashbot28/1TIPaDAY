@@ -1,0 +1,82 @@
+name: Dagelijkse Tips (07:30 Europe/Brussels)
+
+on:
+  schedule:
+    # Dubbele cron zodat zomer- (CEST = UTC+2) en wintertijd (CET = UTC+1)
+    # allebei gratis exact om 07:30 Europe/Brussels draaien.
+    - cron: '30 5 * * *'
+    - cron: '30 6 * * *'
+  workflow_dispatch:
+
+jobs:
+  update-tips:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Controleer lokale tijd (exact 07:xx Europe/Brussels)
+        id: tzcheck
+        if: github.event_name == 'schedule'
+        run: |
+          HOUR=$(TZ="Europe/Brussels" date +%H)
+          echo "Huidig uur in Europe/Brussels: $HOUR"
+          if [ "$HOUR" != "07" ]; then
+            echo "run=false" >> "$GITHUB_OUTPUT"
+            echo "Niet 07:30 lokale tijd — sla deze trigger over."
+          else
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Code ophalen
+        if: github.event_name != 'schedule' || steps.tzcheck.outputs.run == 'true'
+        uses: actions/checkout@v4
+
+      - name: Node.js opzetten
+        if: github.event_name != 'schedule' || steps.tzcheck.outputs.run == 'true'
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Dependencies installeren
+        if: github.event_name != 'schedule' || steps.tzcheck.outputs.run == 'true'
+        run: npm ci
+
+      - name: Nieuwe tips genereren (6 categorieën + linkcheck + Firestore)
+        if: github.event_name != 'schedule' || steps.tzcheck.outputs.run == 'true'
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+        run: node scripts/generate-tips.mjs
+
+      - name: Website bouwen
+        if: github.event_name != 'schedule' || steps.tzcheck.outputs.run == 'true'
+        env:
+          VITE_FIREBASE_API_KEY: ${{ secrets.VITE_FIREBASE_API_KEY }}
+          VITE_FIREBASE_AUTH_DOMAIN: ${{ secrets.VITE_FIREBASE_AUTH_DOMAIN }}
+          VITE_FIREBASE_PROJECT_ID: ${{ secrets.FIREBASE_PROJECT_ID }}
+          VITE_FIREBASE_STORAGE_BUCKET: ${{ secrets.VITE_FIREBASE_STORAGE_BUCKET }}
+          VITE_FIREBASE_MESSAGING_SENDER_ID: ${{ secrets.VITE_FIREBASE_MESSAGING_SENDER_ID }}
+          VITE_FIREBASE_APP_ID: ${{ secrets.VITE_FIREBASE_APP_ID }}
+        run: npm run build
+
+      - name: Bijgewerkte editions.json committen
+        if: github.event_name != 'schedule' || steps.tzcheck.outputs.run == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/editions.json
+          git diff --staged --quiet || git commit -m "Update dagelijkse tips ($(TZ=Europe/Brussels date +%Y-%m-%d))"
+          git push
+
+      - name: Deploy naar Firebase Hosting
+        if: (github.event_name != 'schedule' || steps.tzcheck.outputs.run == 'true') && env.FIREBASE_SA != ''
+        env:
+          FIREBASE_SA: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+        uses: FirebaseExtended/action-hosting-deploy@v0
+        with:
+          repoToken: ${{ secrets.GITHUB_TOKEN }}
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          channelId: live
+          projectId: ${{ secrets.FIREBASE_PROJECT_ID }}

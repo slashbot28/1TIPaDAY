@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="nl-BE" data-theme="pink-blue">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>1TIPaDAY — Dagelijkse ICT Ochtendbriefing</title>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23ffe24d' stroke='%2326268a' stroke-width='6'/%3E%3Ctext x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-weight='900' font-size='34' fill='%2326268a'%3E1%3C/text%3E%3C/svg%3E"
+    />
+    <meta
+      name="description"
+      content="Elke ochtend om 07:30 jouw dagelijkse briefing met tech-nieuws, ICT-coördinatortip, muziek, film, app en boek in Paste-up zine-stijl."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Dela+Gothic+One&family=Gochi+Hand&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="app" class="app-shell">
+      <header class="masthead">
+        <div class="masthead__top">
+          <a href="#vandaag" class="brand" id="brand-home" aria-label="Ga naar laatste editie">
+            <span class="brand__kicker">Dagelijkse ICT Ochtendbriefing</span>
+            <h1 class="brand__title">1TIP<span class="brand__accent">a</span>DAY</h1>
+          </a>
+
+          <div class="masthead__controls">
+            <div class="theme-stamps" role="group" aria-label="Kies kleurthema">
+              <button
+                type="button"
+                class="stamp-dot"
+                data-set-theme="pink-blue"
+                title="Thema: Pink &amp; Blue"
+                aria-label="Pink and blue thema"
+                aria-pressed="true"
+                style="--dot-ink: #26268a; --dot-hot: #ff6a9e"
+              ></button>
+              <button
+                type="button"
+                class="stamp-dot"
+                data-set-theme="green-orange"
+                title="Thema: Green &amp; Orange"
+                aria-label="Green and orange thema"
+                aria-pressed="false"
+                style="--dot-ink: #17493a; --dot-hot: #ff8245"
+              ></button>
+              <button
+                type="button"
+                class="stamp-dot"
+                data-set-theme="photocopy"
+                title="Thema: Photocopy"
+                aria-label="Photocopy thema"
+                aria-pressed="false"
+                style="--dot-ink: #161616; --dot-hot: #bdbdbd"
+              ></button>
+            </div>
+
+            <button
+              type="button"
+              id="font-toggle"
+              class="zine-btn zine-btn--compact"
+              aria-label="Schakel lettergrootte"
+              aria-pressed="false"
+              title="Groter of normaal lettertype"
+            >
+              A / <strong>A+</strong>
+            </button>
+          </div>
+        </div>
+
+        <nav class="main-nav" aria-label="Hoofdnavigatie">
+          <button type="button" class="nav-tab is-active" data-view="today" id="tab-today">
+            Ochtendbriefing
+          </button>
+          <button type="button" class="nav-tab" data-view="archive" id="tab-archive">
+            Archief <span class="nav-tab__count" id="archive-count">0</span>
+          </button>
+          <div class="postmark" aria-label="Elke dag om 07:30 Belgische tijd">
+            <span class="postmark__time">07:30</span>
+            <span class="postmark__loc">BE • CET</span>
+          </div>
+        </nav>
+      </header>
+
+      <main class="content" id="main-content">
+        <div id="loading-state" class="loading-box">
+          <p class="scribble">Even de inkt laten drogen…</p>
+        </div>
+
+        <section id="view-today" class="view is-hidden" aria-label="Dagelijkse editie"></section>
+        <section id="view-archive" class="view is-hidden" aria-label="Archief van eerdere edities"></section>
+      </main>
+
+      <footer class="footer">
+        <div class="footer__inner">
+          <p class="footer__note">
+            <span class="scribble">Elke morgen om 07:30</span> • Sneltoetsen:
+            <kbd>←</kbd>/<kbd>→</kbd> dag, <kbd>/</kbd> zoeken, <kbd>t</kbd> vandaag
+          </p>
+          <p class="footer__source" id="data-source-badge">Lokaal archief</p>
+        </div>
+      </footer>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
