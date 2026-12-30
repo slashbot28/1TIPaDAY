@@ -1,5 +1,47 @@
 [
   {
+    "editionNumber": 12,
+    "date": "2026-12-30",
+    "weekday": "woensdag",
+    "displayDate": "woensdag 30 december 2026",
+    "techNews": {
+      "title": "SECaaS2 with FOD FIN: Belgium's Next-Gen Federal Cybersecurity Platform",
+      "summary": "Dit project van Proximus NXT in samenwerking met de Federale Overheidsdienst Financiën geldt als een toonaangevend Belgisch cybersecurity-initiatief dat 75 NIS2-conforme beheerde beveiligingsdiensten levert vanuit een soeverein Belgisch SOC.",
+      "sourceName": "Computable.be",
+      "sourceUrl": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQF9Ghspp8_YoVqBw1LuxeHB8efrhovKeNW_zSuJcTN4U5RVXw4n9U3JbiaDeBx-peZAmqauFhKCi9B0WWG3BXu6gX1teawTJqjYsRfevQw571O4pyT34MyHO0KOP6u5t4bhj9m3p8CCqBF2BvuPCf4PB3eRCKljAf-yvL1OWjKrntDlECH17ROuHdnGZbykt_N6wCFmB--mZYioSSY4k624oigjZlGIFbBRdtxkU-DH0Qj-ynzDY1xyy0q9D8n_rQYXoz0QFU3poRgGCmf9dY6PCDYvDQ=="
+    },
+    "ictTip": {
+      "title": "Maak cybersecurity een schoolbrede taak in plaats van een solorol voor de ICT-coördinator",
+      "summary": "Veel scholen leggen alle verantwoordelijkheid bij één ICT-coördinator; gebruik het officiële Groeipad Informatieveiligheid en Privacy van Kenniscentrum Digisprong om cybersecurity te spreiden als een gedeelde verantwoordelijkheid.",
+      "sourceName": "Klasse / Kenniscentrum Digisprong",
+      "sourceUrl": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQH9eqSBjRnSLsKiuHX-bOEvBszxqvU5B-vrPqZop6dGeoMBY0XaR1E6jnXfEFjFD27wcm-8Oj4RiNuq0hKr1GoU-uW3ZiCFLEVXDoMr-Inb9do18IptGH05kZwEy3EtGwJBwxmkheDu85INGVWGTraT4Qhh2pQfzBFsHuB4mmXq77wZykLr"
+    },
+    "music": {
+      "artist": "Kraftwerk",
+      "title": "Computer World",
+      "reason": "Deze klassieke synthpoptrack brengt de nostalgische sfeer van vroege computerarchitectuur perfect samen met een heerlijke retro-vibes die elke tech-liefhebber kan waarderen. Ideaal om de werkdag met scherpe focus te starten.",
+      "spotifyUrl": "https://open.spotify.com/album/0Y9a0iZq8WwJv8Q0vP2z89"
+    },
+    "movie": {
+      "title": "Free Solo",
+      "year": 2018,
+      "reason": "Deze adembenemende en spannende documentaire volgt Alex Honnold tijdens zijn legendarische poging om El Capitan in Yosemite zonder touw te beklimmen. Een absolute aanrader voor elke outdoor- en klimliefhebber die houdt van uiterste focus en doorzettingsvermogen.",
+      "trailerUrl": "https://www.youtube.com/watch?v=urRVZ4Sw7EU"
+    },
+    "app": {
+      "name": "KeePassDX",
+      "summary": "Een krachtige, open-source en lokale wachtwoordbeheerder voor Android die naadloos integreert met je bestaande KeePass-databases. Volledige controle over je data zonder afhankelijkheid van externe cloudservices.",
+      "infoUrl": "https://www.keepassdx.com/"
+    },
+    "book": {
+      "title": "Blacksad: Tome 1 - Quelque part entre les ombres",
+      "author": "Juan Díaz Canales en Juanjo Guarnido",
+      "reason": "Een meesterlijke en visueel adembenemende noir-graphic novel met schitterend tekenwerk en een spannend detectivesverhaal dat je direct grijpt. Perfect leesvoer voor liefhebbers van sterke strips met veel sfeer.",
+      "infoUrl": ""
+    },
+    "createdAt": "2026-12-30T02:34:30.532Z"
+  },
+  {
     "editionNumber": 11,
     "date": "2026-12-29",
     "weekday": "dinsdag",
