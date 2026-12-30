@@ -3,7 +3,7 @@ import path from 'node:path';
 import process from 'node:process';
 
 const API_KEY = process.env.GEMINI_API_KEY;
-const MODEL = process.env.GEMINI_MODEL || 'gemini-2.5-flash';
+const MODEL = process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite';
 const EDITIONS_PATH = path.resolve('public/editions.json');
 const MAX_HISTORY_FOR_DEDUPE = 14;
 
