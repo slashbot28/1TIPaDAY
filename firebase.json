@@ -1,6 +1,6 @@
 {
   "hosting": {
-    "site": "schoolproject-8df63",
+    "site": "1tipaday",
     "public": "dist",
     "ignore": [
       "firebase.json",
