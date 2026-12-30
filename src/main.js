@@ -749,7 +749,7 @@ function renderArchiveItems(edition, categoryKey) {
         const playerId = `archive-player-${edition.date}`;
         const spotifyUrl = item.spotifyUrl || buildFallbackSearchUrl('music', item);
         return `
-          <li class="archive-card__item archive-card__item--music">
+          <li class="archive-card__item archive-card__item--music" data-focus-cat="music">
             <div class="archive-music-row">
               <div class="archive-music-info">
                 <span class="archive-card__tag archive-card__tag--music">${escapeHtml(cat.shortLabel)}</span>
@@ -776,7 +776,7 @@ function renderArchiveItems(edition, categoryKey) {
       }
 
       return `
-        <li class="archive-card__item">
+        <li class="archive-card__item" data-focus-cat="${cat.key}">
           <span class="archive-card__tag archive-card__tag--${cat.key}">${escapeHtml(cat.shortLabel)}</span>
           ${escapeHtml(label)}
         </li>
@@ -881,13 +881,18 @@ function renderArchiveView() {
   els.archiveView.querySelectorAll('[data-open-date]').forEach((card) => {
     card.addEventListener('click', (e) => {
       if (e.target.closest('[data-archive-play], [data-stop-card], .music-player')) return;
-      openEdition(card.dataset.openDate, { push: true });
+      const clickedItem = e.target.closest('[data-focus-cat]');
+      const focusCat =
+        clickedItem?.dataset.focusCat ||
+        (state.archiveCategory !== 'all' ? state.archiveCategory : null);
+      openEdition(card.dataset.openDate, { push: true, focusCat });
     });
     card.addEventListener('keydown', (e) => {
       if (e.target !== card) return;
       if (e.key === 'Enter' || e.key === ' ') {
         e.preventDefault();
-        openEdition(card.dataset.openDate, { push: true });
+        const focusCat = state.archiveCategory !== 'all' ? state.archiveCategory : null;
+        openEdition(card.dataset.openDate, { push: true, focusCat });
       }
     });
   });
@@ -1018,12 +1023,28 @@ function renderActiveView() {
   }
 }
 
-function openEdition(date, { push = false } = {}) {
+function openEdition(date, { push = false, focusCat = null } = {}) {
   state.selectedDate = date;
   state.activeView = 'today';
   syncUrl({ push });
   renderActiveView();
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+
+  if (focusCat) {
+    requestAnimationFrame(() => {
+      const target = els.todayView.querySelector(`[data-card-key="${date}:${focusCat}"]`);
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        target.classList.remove('is-spotlight');
+        void target.offsetWidth;
+        target.classList.add('is-spotlight');
+        setTimeout(() => target.classList.remove('is-spotlight'), 1800);
+      } else {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    });
+  } else {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
 }
 
 function switchView(view, { push = false } = {}) {

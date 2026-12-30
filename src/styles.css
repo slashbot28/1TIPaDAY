@@ -739,6 +739,34 @@ body::before {
   background: var(--paper);
 }
 
+@keyframes card-spotlight {
+  0% {
+    box-shadow: 0 0 0 0 var(--bright), var(--shadow);
+  }
+  35% {
+    box-shadow: 0 0 0 7px var(--bright), var(--shadow-hover);
+  }
+  100% {
+    box-shadow: 0 0 0 0 transparent, var(--shadow);
+  }
+}
+
+.tip-card.is-spotlight {
+  animation: card-spotlight 1.6s ease-out;
+  transform: rotate(0deg);
+  z-index: 4;
+}
+
+.archive-card__item {
+  border-radius: 2px;
+  padding: 0.15rem 0.25rem;
+  transition: background-color 0.12s ease;
+}
+
+.archive-card__item:hover {
+  background: var(--paper);
+}
+
 .tip-card.is-done .tip-card__title {
   text-decoration: line-through;
   text-decoration-color: var(--overprint);
