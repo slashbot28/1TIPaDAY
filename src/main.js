@@ -9,12 +9,12 @@ const STORAGE_LARGE = '1tipaday_large_text';
 const STORAGE_DONE = '1tipaday_done_items';
 
 const CATEGORIES = [
-  { key: 'techNews', label: 'Tech-nieuws', shortLabel: 'Tech', icon: '⚡', stickerClass: 'sticker--hot', hasTape: true, checkLabel: 'Gelezen' },
-  { key: 'ictTip', label: 'ICT-coördinator', shortLabel: 'ICT', icon: '🛠️', stickerClass: 'sticker--bright', hasTape: false, checkLabel: 'Uitproberen' },
   { key: 'music', label: 'Muziektip', shortLabel: 'Muziek', icon: '🎧', stickerClass: 'sticker--scrap', hasTape: false, checkLabel: 'Beluisterd' },
   { key: 'movie', label: 'Filmtip', shortLabel: 'Film', icon: '🎬', stickerClass: 'sticker--ink', hasTape: true, checkLabel: 'Gezien' },
   { key: 'app', label: 'App-tip', shortLabel: 'App', icon: '📱', stickerClass: 'sticker--hot', hasTape: false, checkLabel: 'Uitproberen' },
   { key: 'book', label: 'Boekentip', shortLabel: 'Boek', icon: '📚', stickerClass: 'sticker--bright', hasTape: true, checkLabel: 'Op leeslijst' },
+  { key: 'techNews', label: 'Tech-nieuws', shortLabel: 'Tech', icon: '⚡', stickerClass: 'sticker--hot', hasTape: true, checkLabel: 'Gelezen' },
+  { key: 'ictTip', label: 'ICT-coördinator', shortLabel: 'ICT', icon: '🛠️', stickerClass: 'sticker--bright', hasTape: false, checkLabel: 'Uitproberen' },
 ];
 
 const state = {
@@ -139,13 +139,73 @@ async function fetchBookCover(title, author) {
   const key = `book:${title || ''} — ${author || ''}`.trim().toLowerCase();
   if (mediaCache.has(key)) return mediaCache.get(key);
 
-  const params = new URLSearchParams({ title: title || '', limit: '1' });
-  if (author) params.set('author', author);
-  const res = await fetch(`https://openlibrary.org/search.json?${params.toString()}`);
-  if (!res.ok) throw new Error(`Open Library API ${res.status}`);
-  const data = await res.json();
-  const coverId = data.docs?.[0]?.cover_i;
-  const coverUrl = coverId ? `https://covers.openlibrary.org/b/id/${coverId}-M.jpg` : '';
+  const cleanTitle = String(title || '').trim();
+  // Korte hoofdtitel voor strips/series (bijv. "Blacksad: Tome 1 - ..." -> "Blacksad")
+  const mainTitle = cleanTitle
+    .split(/\s*[:\-–—]\s*/)[0]
+    .replace(/\b(tome|deel|vol\.?|volume|book|boek)\s*\d+.*$/i, '')
+    .trim();
+  // Eerste auteur (splits op Nederlands "en", Engels "and", "&" of komma)
+  const primaryAuthor = String(author || '')
+    .split(/\s+(?:en|and)\s+|&|,|\//i)[0]
+    .trim();
+
+  const tryOpenLibrary = async (queryTitle, queryAuthor) => {
+    if (!queryTitle) return '';
+    const params = new URLSearchParams({ title: queryTitle, limit: '5' });
+    if (queryAuthor) params.set('author', queryAuthor);
+    const res = await fetch(`https://openlibrary.org/search.json?${params.toString()}`);
+    if (!res.ok) return '';
+    const data = await res.json();
+    const doc = (data.docs || []).find((d) => d.cover_i);
+    return doc?.cover_i ? `https://covers.openlibrary.org/b/id/${doc.cover_i}-M.jpg` : '';
+  };
+
+  let coverUrl = '';
+  const olAttempts = [
+    [cleanTitle, primaryAuthor],
+    [cleanTitle, ''],
+    [mainTitle && mainTitle !== cleanTitle ? mainTitle : '', primaryAuthor],
+    [mainTitle && mainTitle !== cleanTitle ? mainTitle : '', ''],
+  ].filter(([t]) => Boolean(t));
+
+  for (const [t, a] of olAttempts) {
+    try {
+      coverUrl = await tryOpenLibrary(t, a);
+      if (coverUrl) break;
+    } catch {
+      // probeer volgende fallback
+    }
+  }
+
+  // Fallback 2: Google Books API (sterk voor strips, graphic novels en NL-boeken)
+  if (!coverUrl) {
+    try {
+      const q = `${mainTitle || cleanTitle} ${primaryAuthor}`.trim();
+      const res = await fetch(`https://www.googleapis.com/books/v1/volumes?q=${encodeURIComponent(q)}&maxResults=3`);
+      if (res.ok) {
+        const data = await res.json();
+        const item = (data.items || []).find((it) => it.volumeInfo?.imageLinks?.thumbnail);
+        const thumb = item?.volumeInfo?.imageLinks?.thumbnail || '';
+        if (thumb) coverUrl = thumb.replace(/^http:\/\//i, 'https://');
+      }
+    } catch {
+      // probeer Wikipedia fallback
+    }
+  }
+
+  // Fallback 3: Wikipedia REST API (werkt uitstekend voor bekende strips/graphic novels)
+  if (!coverUrl) {
+    for (const candidate of [cleanTitle, mainTitle].filter(Boolean)) {
+      try {
+        coverUrl = await fetchWikipediaThumbnail(candidate);
+        if (coverUrl) break;
+      } catch {
+        // negeer
+      }
+    }
+  }
+
   mediaCache.set(key, coverUrl);
   return coverUrl;
 }
@@ -490,7 +550,7 @@ function renderCardHtml(edition, cat) {
   const mediaHtml = renderCardMedia(cat, item, title);
 
   return `
-    <article class="tip-card ${cat.hasTape ? 'has-tape' : ''} ${isDone ? 'is-done' : ''}" data-card-key="${escapeHtml(doneKey)}">
+    <article class="tip-card tip-card--${cat.key} ${cat.hasTape ? 'has-tape' : ''} ${isDone ? 'is-done' : ''}" data-card-key="${escapeHtml(doneKey)}">
       ${isDone ? `<span class="done-stamp" aria-hidden="true">${escapeHtml(cat.checkLabel)} ✓</span>` : ''}
       <span class="tip-card__sticker ${cat.stickerClass}">
         <span aria-hidden="true">${cat.icon}</span>

@@ -1217,12 +1217,12 @@ kbd {
     box-shadow: 4px 4px 0 var(--ink);
   }
 
-  .tip-card:nth-child(1) { border-left-color: var(--hot); }
-  .tip-card:nth-child(2) { border-left-color: var(--bright); }
-  .tip-card:nth-child(3) { border-left-color: var(--overprint); }
-  .tip-card:nth-child(4) { border-left-color: var(--ink); }
-  .tip-card:nth-child(5) { border-left-color: var(--hot); }
-  .tip-card:nth-child(6) { border-left-color: var(--bright); }
+  .tip-card--music { border-left-color: var(--overprint); }
+  .tip-card--movie { border-left-color: var(--ink); }
+  .tip-card--app { border-left-color: var(--hot); }
+  .tip-card--book { border-left-color: var(--bright); }
+  .tip-card--techNews { border-left-color: var(--hot); }
+  .tip-card--ictTip { border-left-color: var(--bright); }
 
   .tip-card__sticker {
     margin-top: -2.4rem;
