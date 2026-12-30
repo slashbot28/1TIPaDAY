@@ -630,78 +630,7 @@ function renderTodayView() {
       const playerBox = document.getElementById(`player-${key}`);
       if (!playerBox) return;
 
-      // Toggle sluiten als dezelfde speler al open is
-      if (!playerBox.classList.contains('is-hidden') && playerBox.dataset.loaded === '1') {
-        const audio = playerBox.querySelector('audio');
-        if (audio) {
-          if (audio.paused) {
-            audio.play().catch(() => {});
-            btn.textContent = '⏸ Pauze';
-          } else {
-            audio.pause();
-            btn.textContent = '▶ Play';
-          }
-          return;
-        }
-      }
-
-      if (activeAudioEl) {
-        activeAudioEl.pause();
-        activeAudioEl = null;
-      }
-
-      playerBox.classList.remove('is-hidden');
-      playerBox.innerHTML = `<p class="music-player__status">Fragment laden…</p>`;
-
-      const trackId = extractSpotifyTrackId(spotifyUrl);
-      if (trackId) {
-        playerBox.innerHTML = `
-          <iframe
-            src="https://open.spotify.com/embed/track/${encodeURIComponent(trackId)}?utm_source=generator"
-            allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-            loading="lazy"
-            title="Spotify speler voor ${escapeHtml(title)}"
-          ></iframe>
-        `;
-        playerBox.dataset.loaded = '1';
-        btn.textContent = '♫ Speelt';
-        return;
-      }
-
-      try {
-        const info = await fetchItunesPreview(artist, title);
-        if (info?.artworkUrl) {
-          const card = btn.closest('.tip-card');
-          const mediaBox = card?.querySelector('.tip-media');
-          if (mediaBox && !mediaBox.querySelector('img')) {
-            mediaBox.innerHTML = `<img src="${escapeHtml(info.artworkUrl)}" alt="Albumcover voor ${escapeHtml(title)}" loading="lazy" referrerpolicy="no-referrer" />`;
-          }
-        }
-        if (info?.previewUrl) {
-          playerBox.innerHTML = `
-            <p class="music-player__status">30s preview — ${escapeHtml(artist)} · ${escapeHtml(title)}</p>
-            <audio controls autoplay preload="auto" src="${escapeHtml(info.previewUrl)}"></audio>
-          `;
-          playerBox.dataset.loaded = '1';
-          const audio = playerBox.querySelector('audio');
-          activeAudioEl = audio;
-          btn.textContent = '⏸ Pauze';
-          audio.addEventListener('pause', () => {
-            btn.textContent = '▶ Play';
-          });
-          audio.addEventListener('play', () => {
-            btn.textContent = '⏸ Pauze';
-          });
-          audio.addEventListener('ended', () => {
-            btn.textContent = '▶ Play';
-          });
-        } else {
-          playerBox.innerHTML = `<p class="music-player__status">Geen directe preview gevonden — open de track via Spotify ↗</p>`;
-        }
-      } catch (err) {
-        console.warn('Kon audiopreview niet ophalen:', err);
-        playerBox.innerHTML = `<p class="music-player__status">Preview tijdelijk niet beschikbaar — gebruik Spotify ↗</p>`;
-      }
+      await toggleMusicPlayer(btn, playerBox, { artist, title, spotifyUrl });
     });
   });
 
@@ -756,8 +685,38 @@ function renderArchiveItems(edition, categoryKey) {
           ? `${item.title}${item.author ? ` — ${item.author}` : ''}`
           : item.title;
 
+      if (cat.key === 'music') {
+        const playerId = `archive-player-${edition.date}`;
+        const spotifyUrl = item.spotifyUrl || buildFallbackSearchUrl('music', item);
+        return `
+          <li class="archive-card__item archive-card__item--music">
+            <div class="archive-music-row">
+              <div class="archive-music-info">
+                <span class="archive-card__tag archive-card__tag--music">${escapeHtml(cat.shortLabel)}</span>
+                <span>${escapeHtml(label)}</span>
+              </div>
+              <div class="archive-music-controls">
+                <button
+                  type="button"
+                  class="archive-play-btn"
+                  data-archive-play="${escapeHtml(edition.date)}"
+                  data-artist="${escapeHtml(item.artist || '')}"
+                  data-title="${escapeHtml(item.title || '')}"
+                  data-spotify="${escapeHtml(item.spotifyUrl || '')}"
+                  aria-label="Speel ${escapeHtml(item.title || '')} af"
+                >
+                  ▶ Play
+                </button>
+                ${spotifyUrl ? `<a href="${escapeHtml(spotifyUrl)}" target="_blank" rel="noopener noreferrer" class="archive-spotify-link" data-stop-card="1" aria-label="Open in Spotify">↗</a>` : ''}
+              </div>
+            </div>
+            <div class="music-player music-player--compact is-hidden" id="${escapeHtml(playerId)}"></div>
+          </li>
+        `;
+      }
+
       return `
-        <li>
+        <li class="archive-card__item">
           <span class="archive-card__tag archive-card__tag--${cat.key}">${escapeHtml(cat.shortLabel)}</span>
           ${escapeHtml(label)}
         </li>
@@ -786,7 +745,7 @@ function renderArchiveView() {
             const origIdx = getEditionIndexByDate(ed.date);
             const fallbackNum = state.editions.length - origIdx;
             return `
-              <button type="button" class="archive-card" data-open-date="${escapeHtml(ed.date)}">
+              <article class="archive-card" data-open-date="${escapeHtml(ed.date)}" role="button" tabindex="0" aria-label="Open editie ${escapeHtml(ed.displayDate || ed.date)}">
                 <div class="archive-card__top">
                   <span class="archive-card__date">${escapeHtml(ed.displayDate || ed.date)}</span>
                   <span class="archive-card__num">${escapeHtml(formatEditionNumber(ed, fallbackNum))}</span>
@@ -794,7 +753,8 @@ function renderArchiveView() {
                 <ul class="archive-card__items">
                   ${renderArchiveItems(ed, state.archiveCategory)}
                 </ul>
-              </button>
+                <div class="archive-card__cta" aria-hidden="true">Open volledige editie →</div>
+              </article>
             `;
           })
           .join('')
@@ -858,11 +818,125 @@ function renderArchiveView() {
     });
   });
 
-  els.archiveView.querySelectorAll('[data-open-date]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      openEdition(btn.dataset.openDate, { push: true });
+  els.archiveView.querySelectorAll('[data-open-date]').forEach((card) => {
+    card.addEventListener('click', (e) => {
+      if (e.target.closest('[data-archive-play], [data-stop-card], .music-player')) return;
+      openEdition(card.dataset.openDate, { push: true });
+    });
+    card.addEventListener('keydown', (e) => {
+      if (e.target !== card) return;
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openEdition(card.dataset.openDate, { push: true });
+      }
     });
   });
+
+  els.archiveView.querySelectorAll('[data-archive-play]').forEach((btn) => {
+    btn.addEventListener('click', async (e) => {
+      e.stopPropagation();
+      const date = btn.dataset.archivePlay;
+      const artist = btn.dataset.artist || '';
+      const title = btn.dataset.title || '';
+      const spotifyUrl = btn.dataset.spotify || '';
+      const playerBox = document.getElementById(`archive-player-${date}`);
+      if (!playerBox) return;
+
+      await toggleMusicPlayer(btn, playerBox, { artist, title, spotifyUrl });
+    });
+  });
+}
+
+let activePlayBtn = null;
+async function toggleMusicPlayer(btn, playerBox, { artist, title, spotifyUrl }) {
+  // Toggle als dezelfde speler al geladen is
+  if (!playerBox.classList.contains('is-hidden') && playerBox.dataset.loaded === '1') {
+    const audio = playerBox.querySelector('audio');
+    if (audio) {
+      if (audio.paused) {
+        if (activeAudioEl && activeAudioEl !== audio) {
+          activeAudioEl.pause();
+          if (activePlayBtn) activePlayBtn.textContent = '▶ Play';
+        }
+        activeAudioEl = audio;
+        activePlayBtn = btn;
+        audio.play().catch(() => {});
+        btn.textContent = '⏸ Pauze';
+      } else {
+        audio.pause();
+        btn.textContent = '▶ Play';
+      }
+      return;
+    }
+  }
+
+  if (activeAudioEl) {
+    activeAudioEl.pause();
+    activeAudioEl = null;
+  }
+  if (activePlayBtn && activePlayBtn !== btn) {
+    activePlayBtn.textContent = '▶ Play';
+  }
+  activePlayBtn = btn;
+
+  playerBox.classList.remove('is-hidden');
+  playerBox.innerHTML = `<p class="music-player__status">Fragment laden…</p>`;
+
+  const trackId = extractSpotifyTrackId(spotifyUrl);
+  if (trackId) {
+    playerBox.innerHTML = `
+      <iframe
+        src="https://open.spotify.com/embed/track/${encodeURIComponent(trackId)}?utm_source=generator"
+        allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+        loading="lazy"
+        title="Spotify speler voor ${escapeHtml(title)}"
+      ></iframe>
+    `;
+    playerBox.dataset.loaded = '1';
+    btn.textContent = '♫ Speelt';
+    return;
+  }
+
+  try {
+    const info = await fetchItunesPreview(artist, title);
+    if (info?.artworkUrl) {
+      const card = btn.closest('.tip-card');
+      const mediaBox = card?.querySelector('.tip-media');
+      if (mediaBox && !mediaBox.querySelector('img')) {
+        mediaBox.innerHTML = `<img src="${escapeHtml(info.artworkUrl)}" alt="Albumcover voor ${escapeHtml(title)}" loading="lazy" referrerpolicy="no-referrer" />`;
+      }
+    }
+    if (info?.previewUrl) {
+      playerBox.innerHTML = `
+        <p class="music-player__status">30s preview — ${escapeHtml(artist)} · ${escapeHtml(title)}</p>
+        <audio controls autoplay preload="auto" src="${escapeHtml(info.previewUrl)}"></audio>
+      `;
+      playerBox.dataset.loaded = '1';
+      const audio = playerBox.querySelector('audio');
+      activeAudioEl = audio;
+      btn.textContent = '⏸ Pauze';
+      audio.addEventListener('pause', () => {
+        if (activePlayBtn === btn || activeAudioEl === audio) btn.textContent = '▶ Play';
+      });
+      audio.addEventListener('play', () => {
+        if (activeAudioEl && activeAudioEl !== audio) {
+          activeAudioEl.pause();
+          if (activePlayBtn && activePlayBtn !== btn) activePlayBtn.textContent = '▶ Play';
+        }
+        activeAudioEl = audio;
+        activePlayBtn = btn;
+        btn.textContent = '⏸ Pauze';
+      });
+      audio.addEventListener('ended', () => {
+        btn.textContent = '▶ Play';
+      });
+    } else {
+      playerBox.innerHTML = `<p class="music-player__status">Geen directe preview gevonden — open via Spotify ↗</p>`;
+    }
+  } catch (err) {
+    console.warn('Kon audiopreview niet ophalen:', err);
+    playerBox.innerHTML = `<p class="music-player__status">Preview tijdelijk niet beschikbaar — gebruik Spotify ↗</p>`;
+  }
 }
 
 function renderActiveView() {

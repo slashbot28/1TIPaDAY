@@ -920,7 +920,88 @@ body::before {
 
 .archive-card__tag--techNews { background: var(--hot); color: var(--on-hot); }
 .archive-card__tag--ictTip { background: var(--bright); color: var(--on-bright); }
+.archive-card__tag--music { background: var(--scrap); color: var(--ink); }
+.archive-card__tag--movie { background: var(--overprint); color: var(--on-ink); }
+.archive-card__tag--app { background: var(--hot); color: var(--on-hot); }
 .archive-card__tag--book { background: var(--ink); color: var(--on-ink); }
+
+.archive-card__item--music {
+  padding: 0.45rem 0.55rem;
+  border: 1.5px dashed var(--ink);
+  background: var(--paper);
+}
+
+.archive-music-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.archive-music-info {
+  flex: 1 1 160px;
+  min-width: 0;
+  font-weight: 700;
+}
+
+.archive-music-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  flex-shrink: 0;
+}
+
+.archive-play-btn {
+  font-family: var(--font-type);
+  font-weight: 700;
+  font-size: 0.82rem;
+  padding: 0.3rem 0.62rem;
+  border: 2px solid var(--ink);
+  background: var(--hot);
+  color: var(--on-hot);
+  box-shadow: 2px 2px 0 var(--ink);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.archive-play-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 0 0 0 var(--ink);
+}
+
+.archive-spotify-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border: 2px solid var(--ink);
+  background: var(--bright);
+  color: var(--on-bright);
+  text-decoration: none;
+  font-weight: 700;
+  box-shadow: 2px 2px 0 var(--ink);
+}
+
+.music-player--compact {
+  margin-top: 0.55rem;
+  padding: 0.5rem 0.6rem;
+}
+
+.music-player--compact .music-player__status {
+  font-size: 0.92rem;
+}
+
+.archive-card__cta {
+  margin-top: auto;
+  padding-top: 0.55rem;
+  border-top: 1.5px dotted var(--scrap);
+  font-family: var(--font-scribble);
+  font-size: 1.15rem;
+  color: var(--overprint);
+  text-align: right;
+}
 
 .empty-state {
   grid-column: 1 / -1;
@@ -1001,28 +1082,205 @@ kbd {
 
 @media (max-width: 600px) {
   .app-shell {
-    padding: 0.85rem 0.85rem 2.5rem;
+    padding: 0.7rem 0.75rem calc(5.5rem + env(safe-area-inset-bottom, 0px));
   }
 
+  /* Kleurrijke webapp-masthead met tri-tone riso-balk bovenaan */
   .masthead {
-    padding: 1rem 1.1rem;
+    padding: 0.95rem 1rem 0.9rem;
+    margin-bottom: 1.5rem;
+    border-width: 2.5px;
+    box-shadow: 4px 4px 0 var(--ink);
+    background: linear-gradient(180deg, var(--card-bg) 0%, var(--paper) 100%);
+    overflow: hidden;
+  }
+
+  .masthead::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 8px;
+    background: linear-gradient(90deg, var(--hot) 0 34%, var(--bright) 34% 67%, var(--ink) 67% 100%);
+  }
+
+  .masthead__top {
+    padding-top: 0.25rem;
+    align-items: flex-start;
+  }
+
+  .brand__kicker {
+    font-size: 1.05rem;
+    background: var(--bright);
+    color: var(--on-bright);
+    padding: 0.05rem 0.45rem;
+    border: 1.5px solid var(--ink);
+    margin-bottom: 0.25rem;
+  }
+
+  .brand__title {
+    font-size: 2rem;
+  }
+
+  .masthead__controls {
+    width: 100%;
+    justify-content: space-between;
+    margin-top: 0.35rem;
+  }
+
+  .stamp-dot {
+    width: 30px;
+    height: 30px;
+  }
+
+  /* Vaste mobiele onderbalk-navigatie (echt webapp-gevoel) */
+  .main-nav {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 60;
+    margin: 0;
+    padding: 0.55rem 0.75rem calc(0.55rem + env(safe-area-inset-bottom, 0px));
+    background: var(--ink);
+    border-top: 3px solid var(--bright);
+    box-shadow: 0 -4px 0 var(--overprint);
+    gap: 0.55rem;
+    flex-wrap: nowrap;
+  }
+
+  .nav-tab {
+    flex: 1 1 50%;
+    justify-content: center;
+    font-size: 0.92rem;
+    padding: 0.68rem 0.6rem;
+    min-height: 46px;
+    background: var(--paper);
+    color: var(--ink);
+    border-color: var(--ink);
+    box-shadow: 2px 2px 0 var(--overprint);
+  }
+
+  .nav-tab.is-active {
+    background: var(--hot);
+    color: var(--on-hot);
+    border-color: var(--bright);
+    box-shadow: 2px 2px 0 var(--bright);
   }
 
   .postmark {
-    width: 62px;
-    height: 62px;
+    display: none;
   }
 
-  .postmark__time {
-    font-size: 0.88rem;
+  /* Editiekop compacter & kleurrijker op mobiel */
+  .edition-header {
+    background: var(--card-bg);
+    border: var(--border);
+    box-shadow: 4px 4px 0 var(--hot);
+    padding: 1rem 1rem 0.95rem;
+    margin-bottom: 1.85rem;
+    gap: 0.9rem;
+  }
+
+  .edition-date {
+    font-size: 1.65rem;
+  }
+
+  .edition-actions {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.55rem;
+  }
+
+  .edition-actions .zine-btn {
+    justify-content: center;
+    min-height: 44px;
+    font-size: 0.9rem;
+    padding: 0.55rem 0.65rem;
+  }
+
+  #btn-share-edition {
+    grid-column: 1 / -1;
+  }
+
+  /* Kleurrijke categoriekaarten met stevige kleuraccent-rand */
+  .cards-grid {
+    gap: 1.9rem;
   }
 
   .tip-card {
-    padding: 1.45rem 1.2rem 1.2rem;
+    padding: 1.45rem 1.1rem 1.15rem;
     transform: none !important;
+    border-left-width: 8px;
+    box-shadow: 4px 4px 0 var(--ink);
   }
+
+  .tip-card:nth-child(1) { border-left-color: var(--hot); }
+  .tip-card:nth-child(2) { border-left-color: var(--bright); }
+  .tip-card:nth-child(3) { border-left-color: var(--overprint); }
+  .tip-card:nth-child(4) { border-left-color: var(--ink); }
+  .tip-card:nth-child(5) { border-left-color: var(--hot); }
+  .tip-card:nth-child(6) { border-left-color: var(--bright); }
 
   .tip-card__sticker {
     margin-top: -2.4rem;
+    font-size: 1.25rem;
+  }
+
+  .tip-media {
+    flex: 0 0 74px;
+    width: 74px;
+    height: 74px;
+  }
+
+  .tip-media--poster {
+    height: 106px;
+  }
+
+  .tip-action-link,
+  .archive-play-btn {
+    min-height: 40px;
+  }
+
+  .tip-card__footer {
+    gap: 0.6rem;
+  }
+
+  /* Archief op mobiel */
+  .archive-toolbar {
+    padding: 0.95rem;
+    border-top: 6px solid var(--bright);
+  }
+
+  .archive-list {
+    grid-template-columns: 1fr;
+    gap: 1.15rem;
+  }
+
+  .archive-card {
+    border-left: 7px solid var(--hot);
+    padding: 1rem 1rem 0.9rem;
+  }
+
+  .archive-card:nth-child(3n+2) {
+    border-left-color: var(--bright);
+  }
+
+  .archive-card:nth-child(3n) {
+    border-left-color: var(--overprint);
+  }
+
+  .archive-card__top {
+    background: var(--scrap);
+    margin: -1rem -1rem 0.2rem;
+    padding: 0.65rem 1rem;
+    border-bottom: 2px dashed var(--ink);
+  }
+
+  .footer {
+    margin-top: 2rem;
+    padding-bottom: 0.5rem;
   }
 }
