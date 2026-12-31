@@ -212,11 +212,13 @@ ${research.text}
 Beschikbare bron-URL's uit Google Search grounding:
 ${urlsText}
 
-Voeg daarnaast 4 originele, sterke tips toe (met directe link en optionele cover/poster/logo-URL):
-- music: 1 muziektip (artiest, titel, korte persoonlijke motivatie in 2 zinnen, spotifyUrl om te luisteren, imageUrl voor albumcover indien zeker of leeg laten).
-- movie: 1 filmtip (titel, releasejaar als integer, korte kijkmotivatie in 2 zinnen, trailerUrl op YouTube, imageUrl voor filmposter indien zeker of leeg laten).
-- app: 1 praktische of open-source app-tip (naam, duidelijke omschrijving in 2-3 zinnen, infoUrl naar officiële site/download, imageUrl voor logo indien zeker of leeg laten).
-- book: 1 boekentip (non-fictie, tech- of retro-gaminggeschiedenis, outdoor/klimmen/reizen of sterke graphic novel/strip; titel, auteur, korte motivatie in 2-3 zinnen, infoUrl naar extra info, imageUrl voor boekcover indien zeker of leeg laten).
+Voeg daarnaast 4 originele, sterke tips toe (met directe link):
+- music: 1 muziektip (artiest, titel, korte persoonlijke motivatie in 2 zinnen, spotifyUrl om te luisteren).
+- movie: 1 filmtip (titel, releasejaar als integer, korte kijkmotivatie in 2 zinnen, trailerUrl op YouTube).
+- app: 1 praktische of open-source app-tip (naam, duidelijke omschrijving in 2-3 zinnen, infoUrl naar officiële site/download).
+- book: 1 boekentip (non-fictie, tech- of retro-gaminggeschiedenis, outdoor/klimmen/reizen of sterke graphic novel/strip; titel, auteur, korte motivatie in 2-3 zinnen, infoUrl naar extra info).
+
+Laat imageUrl altijd leeg (die wordt automatisch opgehaald via publieke cover-API's).
 
 HERHAAL GEEN van deze eerder gegeven tips, artiesten, films, apps of boeken:
 ${dedupeSummary}
@@ -245,22 +247,24 @@ Geef de JSON exact volgens het opgegeven schema terug.
 }
 
 /**
- * Snelle HEAD-check (met GET-fallback bij 405) op bronlinks.
- * Werkt de link niet of is ze leeg, dan wordt sourceUrl leeggemaakt zodat
- * de frontend de bronnaam veilig als platte tekst toont.
+ * Snelle HEAD-check (met GET-fallback bij 405/403) op bronlinks.
+ * Volgt redirects (o.a. vertexaisearch.cloud.google.com/grounding-api-redirect)
+ * en geeft de echte finale URL terug. Werkt de link niet, dan wordt '' teruggegeven
+ * zodat de frontend de bronnaam veilig als platte tekst toont.
  */
 async function verifyUrl(url) {
   if (!url || !/^https?:\/\//i.test(url)) return '';
+  const isGroundingRedirect = /vertexaisearch\.cloud\.google\.com\/grounding-api-redirect/i.test(url);
   const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), 6000);
+  const timeout = setTimeout(() => controller.abort(), 7000);
   try {
     let res = await fetch(url, {
-      method: 'HEAD',
+      method: isGroundingRedirect ? 'GET' : 'HEAD',
       redirect: 'follow',
       signal: controller.signal,
       headers: { 'User-Agent': '1TIPaDAY-LinkChecker/1.0' },
     });
-    if (res.status === 405 || res.status === 403) {
+    if (!isGroundingRedirect && (res.status === 405 || res.status === 403)) {
       res = await fetch(url, {
         method: 'GET',
         redirect: 'follow',
@@ -268,7 +272,10 @@ async function verifyUrl(url) {
         headers: { 'User-Agent': '1TIPaDAY-LinkChecker/1.0' },
       });
     }
-    if (res.ok) return url;
+    if (res.ok) {
+      const finalUrl = res.url || url;
+      return /^https?:\/\//i.test(finalUrl) ? finalUrl : url;
+    }
     console.warn(`Bronlink gaf status ${res.status} en wordt als platte tekst getoond: ${url}`);
     return '';
   } catch (err) {
@@ -277,6 +284,99 @@ async function verifyUrl(url) {
   } finally {
     clearTimeout(timeout);
   }
+}
+
+async function fetchJsonWithTimeout(url, timeoutMs = 6000) {
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    const res = await fetch(url, {
+      signal: controller.signal,
+      headers: { 'User-Agent': '1TIPaDAY-CoverFetcher/1.0' },
+    });
+    if (!res.ok) return null;
+    return await res.json();
+  } catch {
+    return null;
+  } finally {
+    clearTimeout(timeout);
+  }
+}
+
+async function fetchWikipediaThumbnail(pageTitle) {
+  const clean = String(pageTitle || '').trim();
+  if (!clean) return '';
+  const data = await fetchJsonWithTimeout(
+    `https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(clean.replaceAll(' ', '_'))}`
+  );
+  return data?.thumbnail?.source || data?.originalimage?.source || '';
+}
+
+async function fetchMusicCover(artist, title) {
+  const term = `${artist || ''} ${title || ''}`.trim();
+  if (!term) return '';
+  const data = await fetchJsonWithTimeout(
+    `https://itunes.apple.com/search?term=${encodeURIComponent(term)}&entity=song&limit=1`
+  );
+  const art = data?.results?.[0]?.artworkUrl100 || '';
+  return art ? art.replace('100x100bb', '600x600bb') : '';
+}
+
+async function fetchAppIcon(name) {
+  const clean = String(name || '').trim();
+  if (!clean) return '';
+  const data = await fetchJsonWithTimeout(
+    `https://itunes.apple.com/search?term=${encodeURIComponent(clean)}&entity=software&limit=3`
+  );
+  const art = data?.results?.[0]?.artworkUrl100 || '';
+  return art ? art.replace('100x100bb', '512x512bb') : '';
+}
+
+async function fetchMoviePoster(title, year) {
+  const clean = String(title || '').trim();
+  if (!clean) return '';
+  const candidates = [
+    year ? `${clean} (${year} film)` : '',
+    `${clean} (film)`,
+    clean,
+  ].filter(Boolean);
+  for (const c of candidates) {
+    const found = await fetchWikipediaThumbnail(c);
+    if (found) return found;
+  }
+  return '';
+}
+
+async function fetchBookCover(title, author) {
+  const cleanTitle = String(title || '').trim();
+  const cleanAuthor = String(author || '').trim();
+  if (!cleanTitle) return '';
+
+  // 1. Open Library
+  const titleVariants = [cleanTitle];
+  if (cleanTitle.includes(':')) titleVariants.push(cleanTitle.split(':')[0].trim());
+  for (const t of titleVariants) {
+    const params = new URLSearchParams({ title: t, limit: '5' });
+    if (cleanAuthor) params.set('author', cleanAuthor.split(/\s+en\s+|\s*&\s*|,/i)[0].trim());
+    const data = await fetchJsonWithTimeout(`https://openlibrary.org/search.json?${params.toString()}`);
+    const doc = (data?.docs || []).find((d) => d.cover_i);
+    if (doc?.cover_i) return `https://covers.openlibrary.org/b/id/${doc.cover_i}-M.jpg`;
+  }
+
+  // 2. Google Books
+  const q = [cleanTitle, cleanAuthor].filter(Boolean).join(' ');
+  const gb = await fetchJsonWithTimeout(
+    `https://www.googleapis.com/books/v1/volumes?q=${encodeURIComponent(q)}&maxResults=3`
+  );
+  const thumb = (gb?.items || []).find((it) => it.volumeInfo?.imageLinks?.thumbnail)?.volumeInfo?.imageLinks?.thumbnail;
+  if (thumb) return thumb.replace(/^http:\/\//i, 'https://');
+
+  // 3. Wikipedia fallback
+  for (const c of titleVariants) {
+    const found = await fetchWikipediaThumbnail(c);
+    if (found) return found;
+  }
+  return '';
 }
 
 async function writeToFirestoreIfConfigured(edition) {
@@ -319,7 +419,7 @@ async function run() {
   console.log(`Stap 2: gestructureerde JSON (6 categorieën) genereren met ${MODEL}…`);
   const generated = await generateStructuredEdition(dateInfo, research, dedupeSummary);
 
-  console.log('Stap 3: bronlinks en media-URLs controleren…');
+  console.log('Stap 3: bronlinks controleren en redirects uitpakken…');
   generated.techNews.sourceUrl = await verifyUrl(generated.techNews.sourceUrl);
   generated.ictTip.sourceUrl = await verifyUrl(generated.ictTip.sourceUrl);
   if (generated.app?.infoUrl) {
@@ -328,11 +428,12 @@ async function run() {
   if (generated.book?.infoUrl) {
     generated.book.infoUrl = await verifyUrl(generated.book.infoUrl);
   }
-  for (const key of ['music', 'movie', 'app', 'book']) {
-    if (generated[key]?.imageUrl) {
-      generated[key].imageUrl = await verifyUrl(generated[key].imageUrl);
-    }
-  }
+
+  console.log('Stap 4: echte covers/posters/iconen ophalen via publieke API’s…');
+  generated.music.imageUrl = (await fetchMusicCover(generated.music?.artist, generated.music?.title)) || '';
+  generated.movie.imageUrl = (await fetchMoviePoster(generated.movie?.title, generated.movie?.year)) || '';
+  generated.app.imageUrl = (await fetchAppIcon(generated.app?.name)) || '';
+  generated.book.imageUrl = (await fetchBookCover(generated.book?.title, generated.book?.author)) || '';
 
   const maxNumber = existing.reduce((max, e) => Math.max(max, Number(e.editionNumber) || 0), 0);
   const existingSameDay = existing.find((e) => e.date === dateInfo.date);
