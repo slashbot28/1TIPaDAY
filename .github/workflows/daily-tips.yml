@@ -3,9 +3,9 @@ name: Dagelijkse Tips (07:30 Europe/Brussels)
 on:
   schedule:
     # Dubbele cron zodat zomer- (CEST = UTC+2) en wintertijd (CET = UTC+1)
-    # allebei gratis exact om 07:30 Europe/Brussels draaien.
-    - cron: '30 5 * * *'
-    - cron: '30 6 * * *'
+    # allebei rond 07:17 Europe/Brussels draaien (buiten het drukke :00/:30 venster).
+    - cron: '17 5 * * *'
+    - cron: '17 6 * * *'
   workflow_dispatch:
 
 jobs:
@@ -15,17 +15,18 @@ jobs:
       contents: write
 
     steps:
-      - name: Controleer lokale tijd (exact 07:xx Europe/Brussels)
+      - name: Controleer lokale tijd (vanaf 07:00 Europe/Brussels)
         id: tzcheck
         if: github.event_name == 'schedule'
         run: |
           HOUR=$(TZ="Europe/Brussels" date +%H)
           echo "Huidig uur in Europe/Brussels: $HOUR"
-          if [ "$HOUR" != "07" ]; then
+          if [ "$((10#$HOUR))" -lt 7 ]; then
             echo "run=false" >> "$GITHUB_OUTPUT"
-            echo "Niet 07:30 lokale tijd — sla deze trigger over."
+            echo "Nog voor 07:00 lokale tijd — sla deze trigger over."
           else
             echo "run=true" >> "$GITHUB_OUTPUT"
+            echo "07:00 of later — voer update uit (generate-tips.mjs voorkomt dubbels)."
           fi
 
       - name: Code ophalen
