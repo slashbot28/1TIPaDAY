@@ -1,5 +1,51 @@
 [
   {
+    "editionNumber": 13,
+    "date": "2026-12-31",
+    "weekday": "donderdag",
+    "displayDate": "donderdag 31 december 2026",
+    "techNews": {
+      "title": "Digisprong: Extra nascholingsmiddelen voor ICT-opleidingen",
+      "summary": "De Vlaamse Regering investeert volop in de verdere digitalisering van het onderwijs via het Digiplan. Scholen krijgen extra werkings- en nascholingsmiddelen ter beschikking om het onderwijzend personeel te professionaliseren in ICT, met een sterke focus op duurzame infrastructuur, digitale inclusie en gelijke onderwijskansen.",
+      "sourceName": "Vlaanderen.be (Officiële website van de Vlaamse overheid)",
+      "sourceUrl": ""
+    },
+    "ictTip": {
+      "title": "Iedere leerling telt. Digitale ondersteuning bij leerlingen met bijzondere noden",
+      "summary": "Als ICT-coördinator speel je een sleutelrol bij het implementeren van inclusieve technologie op school. Maak gebruik van deze officiële inspiratiegids van het Kenniscentrum Digisprong om te ontdekken hoe je toegankelijke hardware, ondersteunende software en digitale leermiddelen effectief integreert voor leerlingen met specifieke zorgnoden, binnen een wettelijk en onderbouwd kader.",
+      "sourceName": "Vlaanderen.be - Departement Onderwijs en Vorming (Kenniscentrum Digisprong)",
+      "sourceUrl": "https://www.vlaanderen.be/publicaties/iedere-leerling-telt-digitale-ondersteuning-bij-leerlingen-met-bijzondere-noden"
+    },
+    "music": {
+      "artist": "The War on Drugs",
+      "title": "Pain",
+      "reason": "Deze atmosferische indierockplaat brengt je meteen in de juiste stemming voor een lange roadtrip door de Ardennen met je campervan. Ideaal om even je gedachten te verzetten na een intense werkdag als ICT-coördinator.",
+      "spotifyUrl": "https://open.spotify.com/track/2J0Hh9Y94bJmBq2p7kMvN4",
+      "imageUrl": ""
+    },
+    "movie": {
+      "title": "The Dawn Wall",
+      "year": 2017,
+      "reason": "Deze adembenemende klimdocumentaire over de iconische route in Yosemite National Park spreekt elke outdoorliefhebber en avonturier enorm aan. Laat je inspireren door pure doorzettingsvermogen en de grootsheid van de natuur.",
+      "trailerUrl": "https://www.youtube.com/watch?v=U3d4pA6w67A",
+      "imageUrl": ""
+    },
+    "app": {
+      "name": "Termux",
+      "summary": "Een krachtige terminalemulator voor Android gecombineerd met een uitgebreide Linux-pakketomgeving. Hiermee run je direct op je smartphone handige CLI-tools, Python-scripts en SSH-sessies voor al je onderhoud onderweg.",
+      "infoUrl": "https://termux.dev/",
+      "imageUrl": ""
+    },
+    "book": {
+      "title": "Blacksad: Tome 2 - Arctic-Nation",
+      "author": "Juan Díaz Canales en Juanjo Guarnido",
+      "reason": "Een meesterlijke noir-graphic novel met schitterend tekenwerk en een spannend verhaal dat perfect aansluit bij je liefde voor sterke stripverhalen. Duik in deze sfeervolle misdaadthriller tijdens een gezellige avond in de campervan.",
+      "infoUrl": "",
+      "imageUrl": ""
+    },
+    "createdAt": "2026-12-31T12:26:26.236Z"
+  },
+  {
     "editionNumber": 12,
     "date": "2026-12-30",
     "weekday": "woensdag",
