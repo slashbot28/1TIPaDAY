@@ -300,6 +300,28 @@ async function verifyUrl(url) {
   }
 }
 
+async function verifySpotifyUrl(url, artist, title) {
+  const q = `${artist || ''} ${title || ''}`.trim();
+  const fallback = q ? `https://open.spotify.com/search/${encodeURIComponent(q)}` : '';
+  if (!url || !/^https:\/\/open\.spotify\.com\//i.test(url)) return fallback;
+  if (url.includes('/search/')) return url;
+
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 5000);
+  try {
+    const res = await fetch(`https://open.spotify.com/oembed?url=${encodeURIComponent(url)}`, {
+      signal: controller.signal,
+    });
+    if (res.ok) return url;
+    console.warn(`Spotify-link bestaat niet (${res.status}), gebruik zoeklink: ${url}`);
+    return fallback;
+  } catch {
+    return fallback;
+  } finally {
+    clearTimeout(timeout);
+  }
+}
+
 async function fetchJsonWithTimeout(url, timeoutMs = 6000) {
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), timeoutMs);
@@ -451,6 +473,11 @@ async function run() {
   console.log('Stap 3: bronlinks controleren en redirects uitpakken…');
   generated.techNews.sourceUrl = await verifyUrl(generated.techNews.sourceUrl);
   generated.ictTip.sourceUrl = await verifyUrl(generated.ictTip.sourceUrl);
+  generated.music.spotifyUrl = await verifySpotifyUrl(
+    generated.music?.spotifyUrl,
+    generated.music?.artist,
+    generated.music?.title
+  );
   if (generated.app?.infoUrl) {
     generated.app.infoUrl = await verifyUrl(generated.app.infoUrl);
   }
