@@ -66,6 +66,7 @@ function buildDedupeSummary(editions) {
         ed.movie?.title ? `Film: ${ed.movie.title} (${ed.movie.year ?? ''})` : null,
         ed.app?.name ? `App: ${ed.app.name}` : null,
         ed.book?.title ? `Boek: ${ed.book.title}${ed.book.author ? ` (${ed.book.author})` : ''}` : null,
+        ed.game?.title ? `Game: ${ed.game.title} (${ed.game.year ?? ''})` : null,
       ].filter(Boolean);
       return `- ${parts.join(' | ')}`;
     })
@@ -125,7 +126,7 @@ Geef het resultaat duidelijk en feitelijk terug in het Nederlands, met exacte br
 
 const EDITION_SCHEMA = {
   type: 'OBJECT',
-  required: ['techNews', 'ictTip', 'music', 'movie', 'app', 'book'],
+  required: ['techNews', 'ictTip', 'music', 'movie', 'app', 'book', 'game'],
   properties: {
     techNews: {
       type: 'OBJECT',
@@ -190,11 +191,23 @@ const EDITION_SCHEMA = {
         imageUrl: { type: 'STRING' },
       },
     },
+    game: {
+      type: 'OBJECT',
+      required: ['title', 'platform', 'year', 'reason', 'infoUrl'],
+      properties: {
+        title: { type: 'STRING' },
+        platform: { type: 'STRING' },
+        year: { type: 'INTEGER' },
+        reason: { type: 'STRING' },
+        infoUrl: { type: 'STRING' },
+        imageUrl: { type: 'STRING' },
+      },
+    },
   },
 };
 
 /**
- * Stap 2: Zet alle 6 categorieën strikt om naar geldige JSON via responseSchema.
+ * Stap 2: Zet alle 7 categorieën strikt om naar geldige JSON via responseSchema.
  */
 async function generateStructuredEdition(dateInfo, research, dedupeSummary) {
   const urlsText =
@@ -212,15 +225,16 @@ ${research.text}
 Beschikbare bron-URL's uit Google Search grounding:
 ${urlsText}
 
-Voeg daarnaast 4 originele, sterke tips toe (met directe link):
+Voeg daarnaast 5 originele, sterke tips toe (met directe link):
 - music: 1 muziektip (artiest, titel, korte persoonlijke motivatie in 2 zinnen, spotifyUrl om te luisteren).
 - movie: 1 filmtip (titel, releasejaar als integer, korte kijkmotivatie in 2 zinnen, trailerUrl op YouTube).
+- game: 1 topgame (retro-klassieker, sterke indiegame of opvallende moderne titel die aansluit bij tech-/retro-gamingliefhebbers; titel, platform bijv. "PC / Switch / Retro", releasejaar als integer, korte speelsmotivatie in 2 zinnen, infoUrl bijv. Steam/GOG/Wikipedia).
 - app: 1 praktische of open-source app-tip (naam, duidelijke omschrijving in 2-3 zinnen, infoUrl naar officiële site/download).
 - book: 1 boekentip (non-fictie, tech- of retro-gaminggeschiedenis, outdoor/klimmen/reizen of sterke graphic novel/strip; titel, auteur, korte motivatie in 2-3 zinnen, infoUrl naar extra info).
 
 Laat imageUrl altijd leeg (die wordt automatisch opgehaald via publieke cover-API's).
 
-HERHAAL GEEN van deze eerder gegeven tips, artiesten, films, apps of boeken:
+HERHAAL GEEN van deze eerder gegeven tips, artiesten, films, games, apps of boeken:
 ${dedupeSummary}
 
 Schrijf alles in natuurlijk Nederlands (nl-BE).
@@ -347,6 +361,21 @@ async function fetchMoviePoster(title, year) {
   return '';
 }
 
+async function fetchGameCover(title, year) {
+  const clean = String(title || '').trim();
+  if (!clean) return '';
+  const candidates = [
+    year ? `${clean} (${year} video game)` : '',
+    `${clean} (video game)`,
+    clean,
+  ].filter(Boolean);
+  for (const c of candidates) {
+    const found = await fetchWikipediaThumbnail(c);
+    if (found) return found;
+  }
+  return '';
+}
+
 async function fetchBookCover(title, author) {
   const cleanTitle = String(title || '').trim();
   const cleanAuthor = String(author || '').trim();
@@ -416,7 +445,7 @@ async function run() {
   console.log(`Stap 1: actueel nieuws & ICT-tip opzoeken voor ${dateInfo.displayDate}…`);
   const research = await researchCurrentNewsAndIct(dateInfo.displayDate, dedupeSummary);
 
-  console.log(`Stap 2: gestructureerde JSON (6 categorieën) genereren met ${MODEL}…`);
+  console.log(`Stap 2: gestructureerde JSON (7 categorieën) genereren met ${MODEL}…`);
   const generated = await generateStructuredEdition(dateInfo, research, dedupeSummary);
 
   console.log('Stap 3: bronlinks controleren en redirects uitpakken…');
@@ -428,12 +457,16 @@ async function run() {
   if (generated.book?.infoUrl) {
     generated.book.infoUrl = await verifyUrl(generated.book.infoUrl);
   }
+  if (generated.game?.infoUrl) {
+    generated.game.infoUrl = await verifyUrl(generated.game.infoUrl);
+  }
 
   console.log('Stap 4: echte covers/posters/iconen ophalen via publieke API’s…');
   generated.music.imageUrl = (await fetchMusicCover(generated.music?.artist, generated.music?.title)) || '';
   generated.movie.imageUrl = (await fetchMoviePoster(generated.movie?.title, generated.movie?.year)) || '';
   generated.app.imageUrl = (await fetchAppIcon(generated.app?.name)) || '';
   generated.book.imageUrl = (await fetchBookCover(generated.book?.title, generated.book?.author)) || '';
+  generated.game.imageUrl = (await fetchGameCover(generated.game?.title, generated.game?.year)) || '';
 
   const maxNumber = existing.reduce((max, e) => Math.max(max, Number(e.editionNumber) || 0), 0);
   const existingSameDay = existing.find((e) => e.date === dateInfo.date);
@@ -447,6 +480,7 @@ async function run() {
     ictTip: generated.ictTip,
     music: generated.music,
     movie: generated.movie,
+    game: generated.game,
     app: generated.app,
     book: generated.book,
     createdAt: new Date().toISOString(),

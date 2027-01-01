@@ -950,6 +950,7 @@ body::before {
 .archive-card__tag--ictTip { background: var(--bright); color: var(--on-bright); }
 .archive-card__tag--music { background: var(--scrap); color: var(--ink); }
 .archive-card__tag--movie { background: var(--overprint); color: var(--on-ink); }
+.archive-card__tag--game { background: var(--ink); color: var(--on-ink); }
 .archive-card__tag--app { background: var(--hot); color: var(--on-hot); }
 .archive-card__tag--book { background: var(--ink); color: var(--on-ink); }
 
@@ -1247,7 +1248,8 @@ kbd {
 
   .tip-card--music { border-left-color: var(--overprint); }
   .tip-card--movie { border-left-color: var(--ink); }
-  .tip-card--app { border-left-color: var(--hot); }
+  .tip-card--game { border-left-color: var(--hot); }
+  .tip-card--app { border-left-color: var(--overprint); }
   .tip-card--book { border-left-color: var(--bright); }
   .tip-card--techNews { border-left-color: var(--hot); }
   .tip-card--ictTip { border-left-color: var(--bright); }

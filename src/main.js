@@ -11,7 +11,8 @@ const STORAGE_DONE = '1tipaday_done_items';
 const CATEGORIES = [
   { key: 'music', label: 'Muziektip', shortLabel: 'Muziek', icon: '🎧', stickerClass: 'sticker--scrap', hasTape: false, checkLabel: 'Beluisterd' },
   { key: 'movie', label: 'Filmtip', shortLabel: 'Film', icon: '🎬', stickerClass: 'sticker--ink', hasTape: true, checkLabel: 'Gezien' },
-  { key: 'app', label: 'App-tip', shortLabel: 'App', icon: '📱', stickerClass: 'sticker--hot', hasTape: false, checkLabel: 'Uitproberen' },
+  { key: 'game', label: 'Topgame', shortLabel: 'Game', icon: '🎮', stickerClass: 'sticker--hot', hasTape: false, checkLabel: 'Gespeeld' },
+  { key: 'app', label: 'App-tip', shortLabel: 'App', icon: '📱', stickerClass: 'sticker--scrap', hasTape: false, checkLabel: 'Uitproberen' },
   { key: 'book', label: 'Boekentip', shortLabel: 'Boek', icon: '📚', stickerClass: 'sticker--bright', hasTape: true, checkLabel: 'Op leeslijst' },
   { key: 'techNews', label: 'Tech-nieuws', shortLabel: 'Tech', icon: '⚡', stickerClass: 'sticker--hot', hasTape: true, checkLabel: 'Gelezen' },
   { key: 'ictTip', label: 'ICT-coördinator', shortLabel: 'ICT', icon: '🛠️', stickerClass: 'sticker--bright', hasTape: false, checkLabel: 'Uitproberen' },
@@ -210,6 +211,33 @@ async function fetchBookCover(title, author) {
   return coverUrl;
 }
 
+async function fetchGameCover(title, year) {
+  const key = `game:${title || ''} (${year || ''})`.trim().toLowerCase();
+  if (mediaCache.has(key)) return mediaCache.get(key);
+
+  const cleanTitle = String(title || '').trim();
+  const candidates = [];
+  if (year) candidates.push(`${cleanTitle} (${year} video game)`);
+  candidates.push(`${cleanTitle} (video game)`);
+  candidates.push(cleanTitle);
+
+  let coverUrl = '';
+  for (const candidate of candidates) {
+    try {
+      const found = await fetchWikipediaThumbnail(candidate);
+      if (found) {
+        coverUrl = found;
+        break;
+      }
+    } catch {
+      // probeer volgende kandidaat
+    }
+  }
+
+  mediaCache.set(key, coverUrl);
+  return coverUrl;
+}
+
 function hydrateCardMedia(edition) {
   const applyImage = (catKey, url, altText, fallbackIcon, fallbackLabel) => {
     if (!url) return;
@@ -263,6 +291,16 @@ function hydrateCardMedia(edition) {
       .then((url) => {
         if (url) {
           applyImage('book', url, `Boekcover voor ${edition.book.title}`, '📚', 'Cover');
+        }
+      })
+      .catch(() => {});
+  }
+
+  if (edition.game && !edition.game.imageUrl) {
+    fetchGameCover(edition.game.title, edition.game.year)
+      .then((url) => {
+        if (url) {
+          applyImage('game', url, `Cover voor ${edition.game.title}`, '🎮', 'Game');
         }
       })
       .catch(() => {});
@@ -451,16 +489,20 @@ function buildFallbackSearchUrl(catKey, item) {
     const q = `${item.title} ${item.author || ''} boek`.trim();
     return `https://duckduckgo.com/?q=${encodeURIComponent(q)}`;
   }
+  if (catKey === 'game' && item.title) {
+    const q = `${item.title} ${item.year || ''} game`.trim();
+    return `https://store.steampowered.com/search/?term=${encodeURIComponent(item.title)}`;
+  }
   return '';
 }
 
 function renderCardMedia(cat, item, title) {
-  if (!['music', 'movie', 'app', 'book'].includes(cat.key)) return '';
-  const isPoster = cat.key === 'movie' || cat.key === 'book';
+  if (!['music', 'movie', 'game', 'app', 'book'].includes(cat.key)) return '';
+  const isPoster = cat.key === 'movie' || cat.key === 'book' || cat.key === 'game';
   const isLogo = cat.key === 'app';
   const mediaClass = `tip-media ${isPoster ? 'tip-media--poster' : ''} ${isLogo ? 'tip-media--logo' : ''}`;
   const fallbackLabel =
-    cat.key === 'music' ? 'Cover' : cat.key === 'movie' ? 'Poster' : cat.key === 'app' ? 'Logo' : 'Cover';
+    cat.key === 'music' ? 'Cover' : cat.key === 'movie' ? 'Poster' : cat.key === 'game' ? 'Game' : cat.key === 'app' ? 'Logo' : 'Cover';
   const fallbackHtml = `<div class="tip-media__fallback" aria-hidden="true"><span class="tip-media__fallback-icon">${cat.icon}</span><span>${fallbackLabel}</span></div>`;
 
   if (item.imageUrl && /^https?:\/\//i.test(item.imageUrl)) {
@@ -544,6 +586,14 @@ function renderCardHtml(edition, cat) {
     const infoUrl = item.infoUrl || buildFallbackSearchUrl('book', item);
     if (infoUrl) {
       actionHtml = `<a href="${escapeHtml(infoUrl)}" target="_blank" rel="noopener noreferrer" class="tip-action-link tip-action-link--info">📖 Extra info ↗</a>`;
+    }
+  } else if (cat.key === 'game') {
+    title = item.title || '';
+    subtitle = [item.platform, item.year].filter(Boolean).join(' • ');
+    bodyHtml = formatSummaryParagraphs(item.reason || item.summary || '');
+    const infoUrl = item.infoUrl || buildFallbackSearchUrl('game', item);
+    if (infoUrl) {
+      actionHtml = `<a href="${escapeHtml(infoUrl)}" target="_blank" rel="noopener noreferrer" class="tip-action-link tip-action-link--youtube">🎮 Meer info ↗</a>`;
     }
   }
 
@@ -741,6 +791,8 @@ function renderArchiveItems(edition, categoryKey) {
           ? item.name
           : cat.key === 'movie'
           ? `${item.title}${item.year ? ` (${item.year})` : ''}`
+          : cat.key === 'game'
+          ? `${item.title}${item.platform ? ` (${item.platform})` : ''}`
           : cat.key === 'book'
           ? `${item.title}${item.author ? ` — ${item.author}` : ''}`
           : item.title;

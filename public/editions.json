@@ -43,7 +43,15 @@
       "infoUrl": "https://www.goodreads.com/book/show/24612196-the-master-algorithm",
       "imageUrl": "https://covers.openlibrary.org/b/id/9321915-M.jpg"
     },
-    "createdAt": "2027-01-01T13:40:12.498Z"
+    "createdAt": "2027-01-01T13:40:12.498Z",
+    "game": {
+      "title": "Outer Wilds",
+      "platform": "PC / Switch / PlayStation / Xbox",
+      "year": 2019,
+      "reason": "Een briljant, onvergetelijk mysterie in een handgemaakt mini-zonnestelsel dat elke 22 minuten reset. Geen gevechten of eindeloze to-dolijstjes, maar pure ontdekking, slimme puzzels en een soundtrack die je bijblijft.",
+      "infoUrl": "https://store.steampowered.com/app/753640/Outer_Wilds/",
+      "imageUrl": ""
+    }
   },
   {
     "editionNumber": 13,
