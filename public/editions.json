@@ -1,5 +1,51 @@
 [
   {
+    "editionNumber": 14,
+    "date": "2027-01-01",
+    "weekday": "vrijdag",
+    "displayDate": "vrijdag 1 januari 2027",
+    "techNews": {
+      "title": "KBC zoekt strategische partner voor Indiase ICT-dochter ValueSource",
+      "summary": "Bank-verzekeraar KBC is een zoektocht gestart naar een externe strategische partner voor zijn Indiase IT-dochteronderneming ValueSource Technologies. Omdat er aanzienlijke investeringen en werkmiddelen nodig zijn om het bedrijf binnen de Indiase markt concurrentieel te houden, werd na een evaluatie gekozen voor deze stap.",
+      "sourceName": "Data News (Knack)",
+      "sourceUrl": ""
+    },
+    "ictTip": {
+      "title": "Cybersecurity op school: deze 5 excuses gelden niet",
+      "summary": "Veelvuldig wordt gedacht dat cybercriminelen enkel grote bedrijven viseren of dat cybersecurity uitsluitend op de schouders van de ICT-coördinator rust. Dit artikel weerlegt hardnekkige excuses en benadrukt dat digitale veiligheid een schoolbrede verantwoordelijkheid is.",
+      "sourceName": "Klasse",
+      "sourceUrl": "https://www.klasse.be/748357/cybersecurity-op-school-deze-5-excuses-gelden-niet/"
+    },
+    "music": {
+      "artist": "Balthazar",
+      "title": "Blood Like Wine",
+      "reason": "Deze Belgische band brengt heerlijke indie-rock die perfect past tijdens een rustige avond na een lange werkdag of onderweg in de campervan. De warme stemmen en groovy baslijnen zorgen meteen voor ontspanning.",
+      "spotifyUrl": "https://open.spotify.com/track/3yGj9v9t0o0dZk2z7a8z9f",
+      "imageUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music/ec/56/a1/mzi.gzcefdyq.jpg/600x600bb.jpg"
+    },
+    "movie": {
+      "title": "The Social Network",
+      "year": 2010,
+      "reason": "Een meesterlijk geschreven drama over de oprichting van Facebook dat de vinger legt op de vroege dagen van coderen en tech-ondernemerschap. De snelle dialogen en de ijzersterke soundtrack van Trent Reznor en Atticus Ross vervelen nooit.",
+      "trailerUrl": "https://www.youtube.com/watch?v=lB95KLmpLR4",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/en/8/8c/The_Social_Network_film_poster.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    },
+    "app": {
+      "name": "KDE Connect",
+      "summary": "Een fantastische open-source tool om je Android-smartphone naadloos te koppelen met je Linux- of Windows-desktop. Je ontvangt notificaties op je scherm, beheert bestanden en gebruikt je telefoon eenvoudig als touchpad.",
+      "infoUrl": "https://kdeconnect.kde.org/",
+      "imageUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/a4/1e/07/a41e0761-34bd-1db7-6c1a-5b485436291d/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/512x512bb.jpg"
+    },
+    "book": {
+      "title": "The Master Algorithm",
+      "author": "Pedro Domingos",
+      "reason": "Een fascinerend non-fictieboek dat de verschillende scholen van machine learning ontrafelt op een heldere manier. Ideaal leesvoer voor elke tech-liefhebber die dieper wil duiken in hoe kunstmatige intelligentie onze toekomst vormgeeft.",
+      "infoUrl": "https://www.goodreads.com/book/show/24612196-the-master-algorithm",
+      "imageUrl": "https://covers.openlibrary.org/b/id/9321915-M.jpg"
+    },
+    "createdAt": "2027-01-01T13:40:12.498Z"
+  },
+  {
     "editionNumber": 13,
     "date": "2026-12-31",
     "weekday": "donderdag",
