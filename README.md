@@ -12,4 +12,4 @@ Een goed leesbare **Paste-up zine-website** die elke ochtend om **07:30 (`Europe
 5. 📱 **App-tip** (praktisch / open-source)
 6. 📚 **Boekentip** (non-fictie, tech/retro-gaming, outdoor/reizen, graphic novel)
 
-![Uploading image.png…]()
+
