@@ -1,5 +1,59 @@
 [
   {
+    "editionNumber": 15,
+    "date": "2027-01-02",
+    "weekday": "zaterdag",
+    "displayDate": "zaterdag 2 januari 2027",
+    "techNews": {
+      "title": "Telenet test komende zomer nieuwe tv-decoder die Netflix kan draaien",
+      "summary": "Dit artikel belicht de technologische stappen van telecomproviders in de Benelux om traditionele televisie en streamingdiensten zoals Netflix nauwer te integreren in één hybride hardware-omgeving, wat de gebruikservaring voor consumenten vereenvoudigt.",
+      "sourceName": "Data News (Trends)",
+      "sourceUrl": ""
+    },
+    "ictTip": {
+      "title": "Social media in de lagere school? \"Maak ze op tijd mediawijs\"",
+      "summary": "Omdat kinderen in Vlaanderen al op jonge leeftijd (gemiddeld rond 8 jaar) een smartphone bezitten en actief zijn op platforms zoals Snapchat of TikTok, lopen ICT-coördinatoren en leerkrachten vaak achter de feiten aan bij online pestgedrag of conflicten. De tip is om mediawijsheid proactief te verankeren en te vervroegen in de klaspraktijk vóór leerlingen volop beginnen te experimenteren, in plaats van achteraf enkel brandjes te blussen.",
+      "sourceName": "Klasse",
+      "sourceUrl": "https://www.klasse.be/672622/mediawijs-lagere-school/"
+    },
+    "music": {
+      "artist": "Arno",
+      "title": "Les Yeux de Mère",
+      "reason": "Deze rauwe en door wol gedommelde stem brengt pure Belgische melancholie die perfect past bij een rustige zaterdagochtend. Laat je meeslepen door de poëtische Franstalige teksten met een Brusselse hoek af.",
+      "spotifyUrl": "https://open.spotify.com/search/Arno%20Les%20Yeux%20de%20M%C3%A8re",
+      "imageUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music127/v4/de/d0/61/ded061e4-194c-0704-e66f-eff24d246549/5060421569123_cover.jpg/600x600bb.jpg"
+    },
+    "movie": {
+      "title": "The Alpinist",
+      "year": 2021,
+      "reason": "Een adembenemende documentaire over de vrije geest en solo-alpinist Marc-André Leclerc, die je onmiddellijk zin doet krijgen om de bergen in te trekken. De beelden van pure outdoor-uitdagingen zijn simpelweg ongeëvenaard.",
+      "trailerUrl": "https://www.youtube.com/watch?v=QX35v_iZ6oE",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/en/0/03/The_Alpinist.jpeg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    },
+    "game": {
+      "title": "Commander Keen in Invasion of the Vorticons",
+      "platform": "Retro / DOS",
+      "year": 1990,
+      "reason": "Duik dit weekend nog eens in pure nostalgie met de iconische platformer van id Software die pc-gaming in de jaren negentig mee vorm gaf. Perfect speelbaar via DOSBox voor een dosis retro-gamingplezier.",
+      "infoUrl": "https://www.gog.com/en/games",
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/b/b9/Commander_Keen_Marooned_on_Mars_Title.png/330px-Commander_Keen_Marooned_on_Mars_Title.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    },
+    "app": {
+      "name": "Ventoy",
+      "summary": "Een fantastische open-source tool om op een eenvoudige manier een bootable USB-stick te maken voor meerdere ISO-bestanden door simpelweg de bestanden te kopiëren. Ideaal voor elke sysadmin of tech-liefhebber die regelmatig Linux-distributies of Windows-installers test.",
+      "infoUrl": "https://www.ventoy.net/",
+      "imageUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/88/86/77/8886773d-9019-8c6b-6df0-8cdd34327169/AppIcons-0-0-1x_U007emarketing-0-6-85-220.png/512x512bb.jpg"
+    },
+    "book": {
+      "title": "Tetris: The Games People Play",
+      "author": "Box Brown",
+      "reason": "Deze fascinerende graphic novel vertelt het waargebeurde, bijna spannende spionageverhaal achter de creatie en de wereldwijde verspreiding van de ultieme retro-game. Een absolute must-read voor liefhebbers van zowel strips als gaminggeschiedenis.",
+      "infoUrl": "https://www.goodreads.com/book/show/24526685-tetris",
+      "imageUrl": "https://covers.openlibrary.org/b/id/8055330-M.jpg"
+    },
+    "createdAt": "2027-01-02T12:14:23.540Z"
+  },
+  {
     "editionNumber": 14,
     "date": "2027-01-01",
     "weekday": "vrijdag",
